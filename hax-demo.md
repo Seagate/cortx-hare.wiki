@@ -10,10 +10,16 @@ Hare is backed by [Consul](https://www.consul.io/).
 
 # hax
 
-`hax` is a bridge between Consul and Mero processes (those are unable to talk to Consul directly).  `consul` agent and `hax` substitute `halond` on given node: `hax` answers "entrypoint" requests of starting m0d processes and transmits HA states to local Mero processes.
+`hax` is a bridge between Consul and Mero processes (those are unable to talk to Consul directly).  `consul` agent and `hax` substitute `halond` on a given node: `hax` answers "entrypoint" requests of starting m0d processes and transmits HA states to local Mero processes.
 
 ![hax](http://gitlab.mero.colo.seagate.com/mero/hare/raw/master/rfc/5/hax.png)
 
-See [5/HAX](http://gitlab.mero.colo.seagate.com/mero/hare/tree/master/rfc/5#ha-link-extender-hax) RFC for more details.
+See [5/HAX RFC](http://gitlab.mero.colo.seagate.com/mero/hare/tree/master/rfc/5#ha-exchange-hax) for more details.
 
-Watch the [demo](https://drive.google.com/file/d/1WClLasKG37D7XinKHOIgS5Ztb17B7Nqb/view).
+:film\_projector: [Watch the demo](https://drive.google.com/file/d/1WClLasKG37D7XinKHOIgS5Ztb17B7Nqb/view).
+
+----
+
+@konstantin.nekrasov, @mandar.sawant: Great job, guys! :thumbsup\_tone1:
+
+--@vvv
