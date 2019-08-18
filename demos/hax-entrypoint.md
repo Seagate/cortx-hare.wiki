@@ -1,6 +1,6 @@
 Dear colleagues,
 
-Please join me in congratulating @konstantin.nekrasov and @mandar.sawant with successful [demonstration](https://drive.google.com/file/d/1WClLasKG37D7XinKHOIgS5Ztb17B7Nqb/view) of an essential component of Hare software stack — `hax` (HA eXchange) server!
+Please join me in congratulating @konstantin.nekrasov and @mandar.sawant with successful [demonstration](https://drive.google.com/file/d/1-h6DOuLSKghJsDdU_OvFJ6WhrKOZoXNa/view) of an essential component of Hare software stack — `hax` (HA eXchange) server!
 
 # Hare
 
