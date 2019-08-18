@@ -37,6 +37,8 @@ See [6/BOOT](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/REA
 
 ## Run cfgen
 
+![cfgen](http://gitlab.mero.colo.seagate.com/mero/hare/raw/master/rfc/3/cfgen.png)
+
 ```
 $ cd cfgen/
 $ ./cfgen -h
