@@ -6,4 +6,9 @@ See [rfc/SUMMARY.md](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/r
 
 # Demos
 
-* [hax](hax-demo)
+Date | Demo
+--- | ---
+2019-08-19 | [cfgen-PR](demos/cfgen-PR)
+2019-08-01 | [hax-entrypoint](demos/hax-entrypoint)
+
+[Google drive directory](https://drive.google.com/drive/folders/1jLM4U05VwkKblpukl5sgKpCeNmCn6XoP).
