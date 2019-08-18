@@ -1,5 +1,8 @@
 # cfgen Progress Report
 
+Configuration generation script &mdash; `cfgen` &mdash; generates
+various configuration files required to start Mero cluster.
+
 ## Input — cluster description file
 
 Cluster administrator shall provide a _cluster description file_,
