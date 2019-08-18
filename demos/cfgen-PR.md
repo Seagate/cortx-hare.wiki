@@ -1,4 +1,4 @@
-# cfgen PR (Progress Report)
+# cfgen Progress Report
 
 ## Input — cluster description file
 
