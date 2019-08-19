@@ -30,7 +30,10 @@ pools:
 
 ## Output files
 
-`bootstrap-env`, `confd.xc`, etc.
+`cfgen` script reads cluster description file from stdin, ssh-es to the
+hosts mentioned there, collects their “facts” (e.g., number of CPUs,
+RAM size), and uses that information to generate configuration files:
+`bootstrap-env`, `consul-config.json`, `conful-kv.json`, `confd.xc`.
 
 See [3/CFGEN](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/3/README.md#output-files).
 
