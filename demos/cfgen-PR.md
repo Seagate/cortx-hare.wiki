@@ -1,5 +1,7 @@
 # cfgen Progress Report
 
+:film\_projector: [\[watch the screencast\]](https://drive.google.com/file/d/1YLAyYAt9PduCJ_Gaw830DXxd0M-8O2Xb/view)
+
 Configuration generation script &mdash; `cfgen` &mdash; generates
 various configuration files required to start Mero cluster.
 
