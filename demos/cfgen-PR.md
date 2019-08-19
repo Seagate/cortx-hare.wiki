@@ -102,6 +102,33 @@ $ dhall text </tmp/cfgen.out/confd.dhall | ~/m/utils/m0confgen | head -5
  {0x73| ((^s|1:8), @M0_CST_RMS, [1: "10.0.2.15@tcp:12345:1975:1"], [0], [0])},
 ```
 
+## Code
+
+<a href="https://www.python.org"><img alt="python-logo" src="https://www.python.org/static/community_logos/python-logo-master-v3-TM.png" width="200px" /></a>
+```
+$ wc cfgen/cfgen 
+     642    2093   21760 cfgen/cfgen
+$ cloc cfgen/cfgen
+       1 text file.
+       1 unique file.                              
+       0 files ignored.
+
+github.com/AlDanial/cloc v 1.82  T=0.01 s (66.9 files/s, 42940.3 lines/s)
+-------------------------------------------------------------------------------
+Language                     files          blank        comment           code
+-------------------------------------------------------------------------------
+Python                           1            131             80            431
+-------------------------------------------------------------------------------
+```
+
+<a href="https://dhall-lang.org"><img alt="dhall-logo" src="https://raw.githubusercontent.com/dhall-lang/dhall-lang/master/img/dhall-logo.png" width="200px" /></a>
+```
+$ find cfgen/dhall -type f | wc -l
+      22
+$ find cfgen/dhall -type f | xargs cat | wc
+     695    2348   14421
+```
+
 ## Team
 
 * @prasanna.kulkarni
