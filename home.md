@@ -2,10 +2,8 @@
 
 # Specifications
 
-We collect specifications for APIs, file formats, wire protocols, and
-processes.
-
-See [rfc/README.md](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/README.md).
+We [collect specifications](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc)
+for APIs, file formats, wire protocols, and processes.
 
 # Demos
 
