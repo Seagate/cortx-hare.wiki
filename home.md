@@ -9,7 +9,7 @@ for APIs, file formats, wire protocols, and processes.
 
 Date | Demo
 --- | ---
-2019-08-29 | [ConsulHealthChecksForMeroServices.mov](https://drive.google.com/file/d/1_bo8eT-sly3F1TaAI0jPbhjbCd6GWvDR/view) :film\_projector:
+2019-08-29 | [health-checking-m0ds](demos/health-checking-m0ds)
 2019-08-19 | [cfgen-PR](demos/cfgen-PR)
 2019-08-01 | [hax-entrypoint](demos/hax-entrypoint)
 
