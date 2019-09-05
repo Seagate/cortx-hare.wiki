@@ -5,7 +5,7 @@ Read these first:
 1. [6/BOOT](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md)
    describes the cluster bootstrap procedure.
 2. [9/PC3](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/9/README.md)
-   describes the collaboration model (the process) used in Hare project.
+   describes the collaboration model (the process) used in the Hare project.
 
 # Specifications
 
