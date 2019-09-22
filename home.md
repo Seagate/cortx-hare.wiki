@@ -1,11 +1,11 @@
-# Where do I start?
+# Getting started
 
-Read these first:
+Newcomers are advised to read these documents first:
 
-1. [6/BOOT](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md)
-   describes the cluster bootstrap procedure.
-2. [9/PC3](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/9/README.md)
-   describes the collaboration model (the process) used in the Hare project.
+1. [9/PC3](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/9/README.md) —
+   the collaboration model (process) that Hare developers adhere to.
+2. [6/BOOT](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md) —
+   cluster bootstrap procedure.
 
 # Specifications
 
@@ -20,7 +20,7 @@ Date | Demo
 2019-08-19 | [cfgen-PR](demos/cfgen-PR)
 2019-08-01 | [hax-entrypoint](demos/hax-entrypoint)
 
-[Google drive directory](https://drive.google.com/drive/folders/1mV6ARn1DtpHdlOetOVXJr7RF4RUulnt2).
+[:file\_folder: Google drive folder](https://drive.google.com/drive/folders/1mV6ARn1DtpHdlOetOVXJr7RF4RUulnt2)
 
 # Hare fun!
 
