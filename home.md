@@ -16,6 +16,7 @@ for APIs, file formats, wire protocols, and processes.
 
 Date | Demo
 --- | ---
+2019-10-16 | [hare-status/shutdown](https://drive.google.com/file/d/1PnSFpuisVQqsKVcpZ-JDhz75ZD4Zfzgz/view)
 2019-09-27 | [bootstrap](https://drive.google.com/file/d/1R8h1ZqujGmzPyT9sjfjWHD4nnj9nWHNc/view)
 2019-08-29 | [health-checking-m0ds](demos/health-checking-m0ds)
 2019-08-19 | [cfgen-PR](demos/cfgen-PR)
