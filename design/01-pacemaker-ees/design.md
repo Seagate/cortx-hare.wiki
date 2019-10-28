@@ -1,4 +1,4 @@
-# Basic ideas and questions
+# Basic ideas and notes
 ## Facts about Pacemaker
 
 1. Each service in the HA cluster is named "resource" in terms of Pacemaker ([link](https://clusterlabs.org/pacemaker/doc/en-US/Pacemaker/1.1/html/Pacemaker_Explained/s-resource-supported.html)).
@@ -23,7 +23,7 @@ In EES, it is assumed that the cluster will have the pre-defined static configur
 
 **Idea**: Hare and Mero services MUST NOT be represented as separate resources in Pacemaker. Instead, Pacemaker must see a facade or a meta-resource.
 
-![image](images/pacemaker-ees.drawio)
+![image](images/pacemaker-ees.png)
 
 ### Requirements for meta-resource
 1. In normal case, each instance of the meta-resource must run at separate node.
