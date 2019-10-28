@@ -27,6 +27,7 @@ In EES, it is assumed that the cluster will have the pre-defined static configur
 
 **XXX** andriy> Have you explored the possibility of configuring the resource sets? (See
 https://clusterlabs.org/pacemaker/doc/en-US/Pacemaker/2.0/html/Pacemaker_Explained/s-resource-sets.html)
+**XXX** konstantin> Thanks for the link! As far as I can see it can help having the resources kept together at the same node but this gives me no idea how to trigger our Hare cluster to re-configure. There is simply no such event like "onFailover". Every resource is failovered separately from each other.
 
 ![image](images/pacemaker-ees.png)
 
