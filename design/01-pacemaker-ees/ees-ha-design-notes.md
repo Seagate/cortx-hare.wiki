@@ -25,6 +25,9 @@ In EES, it is assumed that the cluster will have the pre-defined static configur
 
 **Idea**: Hare and Mero services MUST NOT be represented as separate resources in Pacemaker. Instead, Pacemaker must see a facade or a meta-resource.
 
+**XXX** andriy> Have you explored the possibility of configuring the resource sets? (See
+https://clusterlabs.org/pacemaker/doc/en-US/Pacemaker/2.0/html/Pacemaker_Explained/s-resource-sets.html)
+
 ![image](images/pacemaker-ees.png)
 
 ### Requirements for meta-resource
