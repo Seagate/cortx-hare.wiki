@@ -51,3 +51,30 @@ https://clusterlabs.org/pacemaker/doc/en-US/Pacemaker/2.0/html/Pacemaker_Explain
    - STARTED_NORMALLY
    - SHUTTING_DOWN
 3. The proposed schema doesn't prevent Pacemaker to handle other resources in its natural way. For instane, CSM might be not controlled by the proposed meta-resource but handled as is.
+
+# Addendum. Some ideas from Ivan Tischenko (as of 10/29/19)
+
+Ivan says he is not a specialist in Pacemaker but he brought some new insights into the idea proposed above.
+
+## Summary
+
+1. Meta-resource MUST NOT represent or hide any process from Pacemaker. It is not a facade.
+2. Meta-resource is just a way to trigger re-configuring the Hare cluster when one of the nodes goes down.
+
+### Benefits if compared to the idea described above:
+
+1. Meta-resource is not responsible for monitoring the other services and processes.
+2. As a result it doesn't have any complicated internal state.
+
+## Details
+
+1. All our services such as Consul, HAX or Mero are exposed as valid Pacemaker resources.
+2. In addition to our "normal" resources a stub one is added. This document refers it as "meta-resource".
+3. Meta-resource has no dependencies on the other resources. Its startup script can reuse `start` and `stop` operations to make side effects at the other processes and system services (which potentially can be Pacemaker's resources).
+4. Using Pacemaker capabilities we can specify that each meta-resource must ideally run at a separate node and run two meta-resources at the same node in the worst case.
+   - **TODO** research how exactly this can be achieved.
+5. When meta-resource instance is being launched at the node where another instance is already there, the newly launched meta-resource triggers Hare cluster to re-configure.
+
+## Open questions
+
+1. How to bootstrap the Hare cluster at the very beginning?
