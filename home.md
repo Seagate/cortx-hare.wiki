@@ -12,6 +12,26 @@ Newcomers are advised to read these documents first:
 We collect [specifications](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc)
 for APIs, file formats, wire protocols, and processes.
 
+# What's inside the repo
+
+Hare is mostly an incorporeal being, i.e., you won't find many hare processes running in the system.
+Hare performs initial set-up of systems like Consul and Pacemaker and then lets them do most of the work.
+
+[hare repository](http://gitlab.mero.colo.seagate.com/mero/hare/tree/master) consists of
+- one daemon program — [`hax` bridge](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/5/README.md);
+- several programs that only run during system start-up — [`bootstrap`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md), [`cfgen`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/3/README.md);
+- systemd files;
+- health check scripts that are executed by Consul;
+- CI scripts.
+
+The diagram below depicts EES dual-node setup — two boxes (nodes)
+with PODS (disks container) in the middle.  Coloured rectangles are OS processes.
+“Hare processes” are inside dotted ovals.
+
+![ees-nodes_ears](uploads/f951a8a55ce668a74628f9c0a9843a11/ees-nodes_ears.png)
+
+(This is _schematic_ representation.  Actual system has neither ears, nor eyes.)
+
 # Demos
 
 Date | Demo
