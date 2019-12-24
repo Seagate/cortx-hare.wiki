@@ -42,7 +42,7 @@ Unable to parse workload: -113
 
 ## #215 bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
 
-[Symptoms]([unable-to-start-0x9]: http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573):
+[Symptoms](http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573):
 ```
 + [test-boot2:16:test_cluster] hctl bootstrap --mkfs cfgen/examples/ci-boot2.yaml
 2019-12-20 22:56:34: Generating cluster configuration... Warning: Permanently added the RSA host key for IP address '192.168.121.73' to the list of known hosts.
@@ -56,4 +56,25 @@ Ok.
 2019-12-20 22:56:48: Waiting for the RC Leader to get elected..... Ok.
 2019-12-20 22:56:50: Starting Mero (phase1, mkfs)... Ok.
 2019-12-20 22:58:24: Starting Mero (phase1, m0d)... [hare64227-test-boot2-ssu1] bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
+```
+
+## #219 Post-bootstrap health check fails
+
+[Symptoms](http://gitlab.mero.colo.seagate.com/mero/hare/-/jobs/81063):
+```
++ [test-boot1-s3:125:test_cluster] hctl bootstrap --mkfs cfgen/examples/_singlenode_s3.yaml
+2019-12-24 17:35:06: Generating cluster configuration... Ok.
+2019-12-24 17:35:08: Starting Consul server agent on this node......... Ok.
+2019-12-24 17:35:14: Importing configuration into the KV Store... Ok.
+2019-12-24 17:35:14: Starting Consul agents on remaining cluster nodes... Ok.
+2019-12-24 17:35:14: Update Consul agents configs from the KV Store... Ok.
+2019-12-24 17:35:15: Install Mero configuration files... Ok.
+2019-12-24 17:35:15: Waiting for the RC Leader to get elected........ Ok.
+2019-12-24 17:35:21: Starting Mero (phase1, mkfs)... Ok.
+2019-12-24 17:35:26: Starting Mero (phase1, m0d)... Ok.
+2019-12-24 17:35:26: Starting Mero (phase2, mkfs)... Ok.
+2019-12-24 17:35:32: Starting Mero (phase2, m0d)... Ok.
+2019-12-24 17:35:33: Starting S3 servers (phase3)... Ok.
+2019-12-24 17:35:35: Checking health of the services... hare64322-test-boot1-cmu ["passing","warning"]
+Check 'ios' service on the node(s) listed above.
 ```
