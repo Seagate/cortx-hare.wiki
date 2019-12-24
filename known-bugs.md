@@ -19,6 +19,12 @@ Add comments liberally.
 
 # Known bugs
 
+This list is incomplete.  There are other [issues with “🐛bug” label][bug-label].
+
+[bug-label]: http://gitlab.mero.colo.seagate.com/mero/hare/issues?label_name%5B%5D=%F0%9F%90%9Bbug
+
+:question: _**XXX** Why do we need this page then?  Shouldn't we delete it?_
+
 ## #218 m0crate I/O fails intermittently
 
 [Symptoms](http://gitlab.mero.colo.seagate.com/prasanna.kulkarni/hare/-/jobs/80977):
