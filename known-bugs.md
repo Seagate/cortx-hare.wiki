@@ -19,9 +19,7 @@ Add comments liberally.
 
 # Known bugs
 
-## m0crate I/O fails intermittently
-
-Issue #218
+## #218 m0crate I/O fails intermittently
 
 [Symptoms](http://gitlab.mero.colo.seagate.com/prasanna.kulkarni/hare/-/jobs/80977):
 ```
@@ -42,9 +40,7 @@ error: Failed to parse WORKLOAD_TYPE
 Unable to parse workload: -113
 ```
 
-## bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
-
-Issue #215
+## #215 bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
 
 [Symptoms]([unable-to-start-0x9]: http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573):
 ```
