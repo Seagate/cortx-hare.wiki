@@ -78,3 +78,21 @@ Ok.
 2019-12-24 17:35:35: Checking health of the services... hare64322-test-boot1-cmu ["passing","warning"]
 Check 'ios' service on the node(s) listed above.
 ```
+
+## #220 The control process exited with error code
+
+[Symptoms](http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/81129):
+```
++ [test-boot2:16:test_cluster] hctl bootstrap --mkfs cfgen/examples/ci-boot2.yaml
+2019-12-24 22:44:30: Generating cluster configuration... Warning: Permanently added the RSA host key for IP address '192.168.121.26' to the list of known hosts.
+
+Ok.
+2019-12-24 22:44:34: Starting Consul server agent on this node........... Ok.
+2019-12-24 22:44:43: Importing configuration into the KV Store... Ok.
+2019-12-24 22:44:43: Starting Consul agents on remaining cluster nodes.... Ok.
+2019-12-24 22:44:44: Update Consul agents configs from the KV Store... Ok.
+2019-12-24 22:44:45: Install Mero configuration files... Ok.
+2019-12-24 22:44:45: Waiting for the RC Leader to get elected...... Ok.
+2019-12-24 22:44:48: Starting Mero (phase1, mkfs)... Job for mero-mkfs@0x7200000000000001:0x9.service failed because the control process exited with error code. See "systemctl status mero-mkfs@0x7200000000000001:0x9.service" and "journalctl -xe" for details.
+Killed by signal 1.
+```
