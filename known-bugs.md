@@ -3,25 +3,27 @@
 DO NOT make the bug go away by tweaking something here and there.
 Gain full understanding of the problem, find the root cause.
 
-When facing a new problem, observe the system first and gather enough information to
-be able to figure out what's going on.  Don't rush to change the system, you could be
-missing opportunity to find deeper, more systemic issues.
+When facing a new problem, observe the system first and gather enough
+information to be able to figure out what's going on.  Don't rush to
+change the system, you could be missing an opportunity to find deeper,
+more systemic issues.
 
-When debugging, don't start with hypothesis.  [Ask questions][] and get answers.
+When debugging, don't start with hypothesis.  [Ask questions][] and
+get answers.
 
 [Ask questions]: https://www.youtube.com/watch?v=fE2KDzZaxvE&t=18m21s
 
 System observability is truly paramount.
 
-Add comments liberally.  Follow the Boy Scout Rule: “Leave things better than you found them.”
+Add comments liberally.
 
 # Known bugs
 
 ## m0crate I/O fails intermittently
 
-Issue #XXX
+Issue #218
 
-[Symptoms][m0crate-failure]:
+[Symptoms](http://gitlab.mero.colo.seagate.com/prasanna.kulkarni/hare/-/jobs/80977):
 ```
 + [test-boot1:28:test_cluster] do_io
 + [test-boot1:14:do_io] utils/m0crate-io-conf
@@ -40,13 +42,11 @@ error: Failed to parse WORKLOAD_TYPE
 Unable to parse workload: -113
 ```
 
-[m0crate-failure]: http://gitlab.mero.colo.seagate.com/prasanna.kulkarni/hare/-/jobs/80977
-
 ## bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
 
 Issue #215
 
-[Symptoms][unable-to-start-0x9]:
+[Symptoms]([unable-to-start-0x9]: http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573):
 ```
 + [test-boot2:16:test_cluster] hctl bootstrap --mkfs cfgen/examples/ci-boot2.yaml
 2019-12-20 22:56:34: Generating cluster configuration... Warning: Permanently added the RSA host key for IP address '192.168.121.73' to the list of known hosts.
@@ -61,5 +61,3 @@ Ok.
 2019-12-20 22:56:50: Starting Mero (phase1, mkfs)... Ok.
 2019-12-20 22:58:24: Starting Mero (phase1, m0d)... [hare64227-test-boot2-ssu1] bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
 ```
-
-[unable-to-start-0x9]: http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573
