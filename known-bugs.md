@@ -25,27 +25,6 @@ This list is incomplete.  There are other [issues with “🐛bug” label][bug-
 
 :question: _**XXX** Why do we need this page then?  Shouldn't we delete it?_
 
-## #218 m0crate I/O fails intermittently
-
-[Symptoms](http://gitlab.mero.colo.seagate.com/prasanna.kulkarni/hare/-/jobs/80977):
-```
-+ [test-boot1:28:test_cluster] do_io
-+ [test-boot1:14:do_io] utils/m0crate-io-conf
-+ [test-boot1:15:do_io] dd if=/dev/urandom of=/tmp/128M bs=1M count=128
-128+0 records in
-128+0 records out
-134217728 bytes (134 MB) copied, 0.798197 s, 168 MB/s
-+ [test-boot1:16:do_io] sudo m0crate -S _m0crate-io.yaml
-mero[09010]:  8be0  ERROR  [cas/client.c:1163:cas_req_replied_ast]  <! rc=-111
-mero[09010]:  8c80  ERROR  [dix/req.c:1393:dix_get_req_resend]  <! rc=-113
-mero[09010]:  8c80  ERROR  [dix/req.c:1426:dix_get_req_resend]  <! rc=-113
-mero[09010]:  8ed0  ERROR  [clovis/idx_dix.c:1210:dix_client_init]  <! rc=-113
-mero[09010]:  8ed0  ERROR  [clovis/idx_dix.c:1233:idx_dix_init]  <! rc=-113
-error: Failed to initialise Clovis: -113
-error: Failed to parse WORKLOAD_TYPE
-Unable to parse workload: -113
-```
-
 ## #215 bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
 
 [Symptoms](http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573):
