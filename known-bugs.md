@@ -42,21 +42,3 @@ Ok.
 2019-12-20 22:56:50: Starting Mero (phase1, mkfs)... Ok.
 2019-12-20 22:58:24: Starting Mero (phase1, m0d)... [hare64227-test-boot2-ssu1] bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
 ```
-
-## #220 The control process exited with error code
-
-[Symptoms](http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/81129):
-```
-+ [test-boot2:16:test_cluster] hctl bootstrap --mkfs cfgen/examples/ci-boot2.yaml
-2019-12-24 22:44:30: Generating cluster configuration... Warning: Permanently added the RSA host key for IP address '192.168.121.26' to the list of known hosts.
-
-Ok.
-2019-12-24 22:44:34: Starting Consul server agent on this node........... Ok.
-2019-12-24 22:44:43: Importing configuration into the KV Store... Ok.
-2019-12-24 22:44:43: Starting Consul agents on remaining cluster nodes.... Ok.
-2019-12-24 22:44:44: Update Consul agents configs from the KV Store... Ok.
-2019-12-24 22:44:45: Install Mero configuration files... Ok.
-2019-12-24 22:44:45: Waiting for the RC Leader to get elected...... Ok.
-2019-12-24 22:44:48: Starting Mero (phase1, mkfs)... Job for mero-mkfs@0x7200000000000001:0x9.service failed because the control process exited with error code. See "systemctl status mero-mkfs@0x7200000000000001:0x9.service" and "journalctl -xe" for details.
-Killed by signal 1.
-```
