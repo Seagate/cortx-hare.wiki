@@ -22,7 +22,7 @@ Hare performs initial set-up of systems like Consul and Pacemaker and then lets 
 - several programs that only run during system start-up — [`bootstrap`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md), [`cfgen`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/3/README.md);
 - systemd files;
 - health check scripts that are executed by Consul;
-- CI scripts.
+- [CI scripts](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/ci/README.md).
 
 The diagram below depicts EES dual-node setup — two boxes (nodes)
 with PODS (disks container) in the middle.  Coloured rectangles are OS processes.
