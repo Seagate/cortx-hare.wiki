@@ -1,11 +1,12 @@
 # Getting started
 
-Newcomers are advised to read these documents first:
+This project uses [PC3 (Pedantic Code Construction Contract)][9/PC3]
+process for contributions.
 
-1. [9/PC3](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/9/README.md) —
-   the collaboration model (process) that Hare developers adhere to.
-2. [6/BOOT](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md) —
-   cluster bootstrap procedure.
+Cluster bootstrap procedure is described in [6/BOOT][].
+
+[6/BOOT]: http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md
+[9/PC3]: http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/9/README.md
 
 # Specifications
 
