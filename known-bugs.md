@@ -19,26 +19,7 @@ Add comments liberally.
 
 # Known bugs
 
-This list is incomplete.  There are other [issues with “🐛bug” label][bug-label].
+Manually updated (and thus incomplete) list of bugs which caused
+CI job failure: [🐛bug-spotted-by-CI][bugs]
 
-[bug-label]: http://gitlab.mero.colo.seagate.com/mero/hare/issues?label_name%5B%5D=%F0%9F%90%9Bbug
-
-:question: _**XXX** Why do we need this page then?  Shouldn't we delete it?_
-
-## #215 bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
-
-[Symptoms](http://gitlab.mero.colo.seagate.com/vvv/hare/-/jobs/80573):
-```
-+ [test-boot2:16:test_cluster] hctl bootstrap --mkfs cfgen/examples/ci-boot2.yaml
-2019-12-20 22:56:34: Generating cluster configuration... Warning: Permanently added the RSA host key for IP address '192.168.121.73' to the list of known hosts.
-
-Ok.
-2019-12-20 22:56:38: Starting Consul server agent on this node.......... Ok.
-2019-12-20 22:56:45: Importing configuration into the KV Store... Ok.
-2019-12-20 22:56:45: Starting Consul agents on remaining cluster nodes.... Ok.
-2019-12-20 22:56:47: Update Consul agents configs from the KV Store... Ok.
-2019-12-20 22:56:48: Install Mero configuration files... Ok.
-2019-12-20 22:56:48: Waiting for the RC Leader to get elected..... Ok.
-2019-12-20 22:56:50: Starting Mero (phase1, mkfs)... Ok.
-2019-12-20 22:58:24: Starting Mero (phase1, m0d)... [hare64227-test-boot2-ssu1] bootstrap-node: Unable to start m0d@0x7200000000000001:0x9 service
-```
+[bugs]: http://gitlab.mero.colo.seagate.com/mero/hare/issues?label_name%5B%5D=%F0%9F%90%9Bbug-spotted-by-CI
