@@ -2,50 +2,50 @@
 
 ## Smoke test
 
-Get yourself a virtual machine (see
-[Development VMs](#development-vms) section below) or real hardware with
-CentOS 7.7 installed.
+* Get yourself a virtual machine (see
+  [Development VMs](#development-vms) section below) or real hardware with
+  CentOS 7.7 installed.
 
-Create `eesmoke` shell script:
-```bash
-cat <<'EOF' >/tmp/eesmoke
-#!/usr/bin/env bash
-set -eu -o pipefail
-export PS4='+ [${BASH_SOURCE[0]##*/}:${LINENO}${FUNCNAME[0]:+:${FUNCNAME[0]}}] '
+* Create `eesmoke` shell script:
+  ```bash
+  cat <<'EOF' >/tmp/eesmoke
+  #!/usr/bin/env bash
+  set -eu -o pipefail
+  export PS4='+ [${BASH_SOURCE[0]##*/}:${LINENO}${FUNCNAME[0]:+:${FUNCNAME[0]}}] '
 
-hosts=(eosnode-1)
+  hosts=(eosnode-1)
 
-components=(
-    system
-    system.storage
+  components=(
+      system
+      system.storage
 
-    ha.haproxy
-    misc.build_ssl_cert_rpms
-    misc.openldap
+      ha.haproxy
+      misc.build_ssl_cert_rpms
+      misc.openldap
 
-    eoscore
-    s3server
-    hare
-)
+      eoscore
+      s3server
+      hare
+  )
 
-if [[ $HOSTNAME != ${hosts[0]} ]]; then
-    echo "Wrong host. Run this command at ${hosts[0]}" >&2
-    exit 1
-fi
+  if [[ $HOSTNAME != ${hosts[0]} ]]; then
+      echo "Wrong host. Run this command at ${hosts[0]}" >&2
+      exit 1
+  fi
 
-set -x
-sudo salt-key -A -y
-for x in ${components[@]}; do
-    sudo salt ${hosts[@]} state.apply components.$x
-done
-EOF
-chmod +x /tmp/eesmoke
-```
+  set -x
+  sudo salt-key -A -y
+  for x in ${components[@]}; do
+      sudo salt ${hosts[@]} state.apply components.$x
+  done
+  EOF
+  chmod +x /tmp/eesmoke
+  ```
 
-Run it:
-```sh
-time /tmp/eesmoke || echo FAIL $?
-```
+* Run it:
+  ```sh
+  time /tmp/eesmoke || echo FAIL $?
+  ```
 
 # Development VMs
 
