@@ -59,12 +59,14 @@
   git fetch -p vvv
   ```
 
-* Switch to `vvv/fix-vbox-URL` (see [ees-prvsnr!178][]).
+* Switch to `vvv/hare_integration` (it has some Vagrantfile fixes;
+see [ees-prvsnr!178][] and [ees-prvsnr!179][]).
   ```sh
-  git checkout -b {,vvv/}fix-vbox-URL
+  git checkout -b {,vvv/}hare_integration
   ```
 
 [ees-prvsnr!178]: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/merge_requests/178
+[ees-prvsnr!179]: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/merge_requests/179
 
 * Create VMs.
   ```sh
