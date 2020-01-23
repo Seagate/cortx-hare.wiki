@@ -49,15 +49,33 @@ time /tmp/eesmoke || echo FAIL $?
 
 # Development VMs
 
-```sh
-(
-set -eu -o pipefail
-set -x
-for m in eosnode-{1,2}; do
-    vagrant up $m
-    vagrant halt $m
-    vagrant snapshot save $m clean-vm
-    vagrant up $m
-done
-)
-```
+* Clone [`ees-prvsnr` repository][ees-prvsnr] and `cd` to it.
+
+[ees-prvsnr]: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr
+
+* Add 'vvv' remote.
+  ```sh
+  git remote add vvv http://gitlab.mero.colo.seagate.com/vvv/ees-prvsnr.git
+  git fetch -p vvv
+  ```
+
+* Switch to `vvv/fix-vbox-URL` (see [ees-prvsnr!178][]).
+  ```sh
+  git checkout -b {,vvv/}fix-vbox-URL
+  ```
+
+[ees-prvsnr!178]: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/merge_requests/178
+
+* Create VMs.
+  ```sh
+  (
+  set -eu -o pipefail
+  set -x
+  for m in eosnode-{1,2}; do
+      vagrant up $m
+      vagrant halt $m
+      vagrant snapshot save $m clean-vm
+      vagrant up $m
+  done
+  )
+  ```
