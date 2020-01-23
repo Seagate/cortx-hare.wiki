@@ -3,12 +3,13 @@
 How we integrate:
 
 1. Take first few components (Hare, Mero, S3server). :gear: :gear: :gear:
-2. Connect them together using Provisioner. :nut_and_bolt: :wrench:
-3. Put a protective layer of HA on top. :open_umbrella:
+2. Assemble them using Provisioner. :nut_and_bolt: :nut_and_bolt: :nut_and_bolt: :wrench:
+3. Put a protective layer of HA on top. :umbrella2:
 4. Take another component (e.g., CSM). :gear:
 5. Insert it into the integrated system using Provisioner. :nut_and_bolt: :wrench:
-6. Update the HA layer. :open_umbrella:
-7. Goto 4 until all components are integrated.
+6. Update the HA layer. :umbrella2:
+7. Goto 4 until all components are integrated. :repeat:
+8. You've got an EES. Enjoy! :tada:
 
 ## Smoke test
 
