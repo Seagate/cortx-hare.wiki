@@ -1,6 +1,18 @@
-# Integration with provisioning
+# EES Integration
+
+How we integrate:
+
+1. Take first few components (Hare, Mero, S3server). :gear: :gear: :gear:
+2. Connect them together using Provisioner. :nut_and_bolt: :wrench:
+3. Put a protective layer of HA on top. :open_umbrella:
+4. Take another component (e.g., CSM). :gear:
+5. Insert it into the integrated system using Provisioner. :nut_and_bolt: :wrench:
+6. Update the HA layer. :open_umbrella:
+7. Goto 4 until all components are integrated.
 
 ## Smoke test
+
+_(**XXX-TODO:** Document dual-node setup as well.)_
 
 * Get yourself a virtual machine (see
   [Development VMs](#development-vms) section below) or real hardware with
