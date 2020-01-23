@@ -90,7 +90,7 @@ see [ees-prvsnr!178][] and [ees-prvsnr!179][]).
       vagrant up $m
       vagrant halt $m
       vagrant snapshot save $m clean-vm
-      vagrant up $m
   done
+  vagrant reload /eos/
   )
   ```
