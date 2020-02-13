@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # EES Integration
 
 How we integrate:
@@ -10,6 +12,13 @@ How we integrate:
 6. Update the HA layer. :umbrella2:
 7. Goto 4 until all components are integrated. :repeat:
 8. You've got an EES. Enjoy! :tada:
+
+[Milestones](https://docs.google.com/document/d/1B46Rfw5mYHyjW1v8OwTIk_XfgK9f5Hk9XA8Evj3C1QY/edit):
+
+* **M1** = integration of the “data path” components (items 1 and 2).
+* **M2** = M1 + HA for the “data path” components (item 3).
+* **M3** = M2 + integration & HA for the “management path” components
+  (items 4–6 for CSM and SSPL components).
 
 ## Smoke test
 
