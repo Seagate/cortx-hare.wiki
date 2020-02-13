@@ -13,7 +13,7 @@ How we integrate:
 
 ## Smoke test
 
-_(**XXX-TODO:** Document dual-node setup as well.)_
+_(**XXX-TODO:** Document [dual-node setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Setup-Guides/QuickStart-Guide#dual-node-setup) as well.)_
 
 * Get yourself a virtual machine (see
   [Development VMs](#development-vms) section below) or real hardware with
