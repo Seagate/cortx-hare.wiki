@@ -7,20 +7,20 @@ e.g.
 
 ## Create s3 account using s3iamcli
 e.g.
->[root@smc21-m10 eos-prvsnr]# s3iamcli createaccount -n SanityAccountToDeleteAfterUse -e SanityAccountToDeleteAfterUse@sanitybucket.com --ldapuser sgiamadmin --ldappasswd ldapadmin
+```
+[root@smc21-m10 eos-prvsnr]# s3iamcli createaccount -n SanityAccountToDeleteAfterUse -e SanityAccountToDeleteAfterUse@sanitybucket.com --ldapuser sgiamadmin --ldappasswd ldapadmin
 AccountId = 828634098320, CanonicalId = c0d3ee09f15e4c63ba60a119e3aea27acb86e2d59d5b4fc09cbb21d3ca1dd2f5, RootUserName = root, AccessKeyId = TfyaGuDsT6-yICzzmlXoGw, SecretKey = 0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW
-
+```
 ## Create s3 bucket
 e.g.
->[root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW mb "s3://sanitybucket"
-
->Bucket 's3://sanitybucket/' created
-
->[root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW ls
-
->2020-03-31 03:28  s3://sanitybucket
-
+```
+[root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW mb "s3://sanitybucket"
+Bucket 's3://sanitybucket/' created
+[root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW ls
+2020-03-31 03:28  s3://sanitybucket
+```
 # S3 IO
+```
 [root@smc21-m10 hare]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW put /tmp/128M "s3://sanitybucket/SanityObjectToDeleteAfterUse"
 
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 1 of 9, 15MB] [1 of 1]
@@ -49,3 +49,4 @@ upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 8
 
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 9 of 9, 2MB] [1 of 1]
  2170880 of 2170880   100% in    0s    27.58 MB/s  done
+```
