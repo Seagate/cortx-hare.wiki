@@ -1,4 +1,4 @@
-## Installing s3cmd s3 client
+## Installing s3cmd client
 `salt-call state.apply components.s3clients`
 
 ## Add clusterip address to `/etc/hosts`
