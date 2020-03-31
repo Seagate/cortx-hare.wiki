@@ -19,7 +19,7 @@ Bucket 's3://sanitybucket/' created
 [root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW ls
 2020-03-31 03:28  s3://sanitybucket
 ```
-# S3 IO
+## IO
 ```
 [root@smc21-m10 hare]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW put /tmp/128M "s3://sanitybucket/SanityObjectToDeleteAfterUse"
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 1 of 9, 15MB] [1 of 1]
