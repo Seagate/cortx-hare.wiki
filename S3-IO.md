@@ -16,11 +16,11 @@ e.g.
 
 >Bucket 's3://sanitybucket/' created
 
-> [root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW >ls
->2020-03-31 03:28  s3://sanitybucket
+```[root@smc21-m10 eos-prvsnr]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW ls
+2020-03-31 03:28  s3://sanitybucket```
 
 # S3 IO
->[root@smc21-m10 hare]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW put /tmp/128M "s3://sanitybucket/SanityObjectToDeleteAfterUse"
+```[root@smc21-m10 hare]# s3cmd --access_key=TfyaGuDsT6-yICzzmlXoGw --secret_key=0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW put /tmp/128M "s3://sanitybucket/SanityObjectToDeleteAfterUse"
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 1 of 9, 15MB] [1 of 1]
  15728640 of 15728640   100% in    0s    26.58 MB/s  done
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 2 of 9, 15MB] [1 of 1]
@@ -38,4 +38,4 @@ upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 7
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 8 of 9, 15MB] [1 of 1]
  15728640 of 15728640   100% in    0s    61.91 MB/s  done
 upload: '/tmp/128M' -> 's3://sanitybucket/SanityObjectToDeleteAfterUse'  [part 9 of 9, 2MB] [1 of 1]
- 2170880 of 2170880   100% in    0s    27.58 MB/s  done
+ 2170880 of 2170880   100% in    0s    27.58 MB/s  done```
