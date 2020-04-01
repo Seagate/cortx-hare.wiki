@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 ## Install s3cmd client
 
 ```sh
@@ -11,7 +13,7 @@ E.g.
 172.16.8.1  s3.seagate.com sts.seagate.com iam.seagate.com   sts.cloud.seagate.com
 ```
 
-## Create S3 account using s3iamcli
+## Create an S3 account
 
 E.g.
 ```
@@ -21,7 +23,7 @@ E.g.
 AccountId = 828634098320, CanonicalId = c0d3ee09f15e4c63ba60a119e3aea27acb86e2d59d5b4fc09cbb21d3ca1dd2f5, RootUserName = root, AccessKeyId = TfyaGuDsT6-yICzzmlXoGw, SecretKey = 0+yyCrFRDt6NBQ1lQg9rvhuuLy1vOwyqdg35ifRW
 ```
 
-## Create S3 bucket
+## Create an S3 bucket
 
 E.g.
 ```
