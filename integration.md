@@ -19,8 +19,8 @@ How we integrate:
 * **M2** = M1 + HA for the “data path” components (item 3).
 * **M3** = M2 + integration & HA for the “management path” components
   (items 4–6 for CSM and SSPL components).
-* **M4** = M3 + [“health checks”][HA requirements 2020-01-14].
+* **M4** = M3 + [“health checks”][12/CHECK].
 
-[HA requirements 2020-01-14]: https://docs.google.com/spreadsheets/d/1xASlPnlFx1OmhKttbgOweHbmfbXMI6n3Pmp2TSO8ou8/edit#gid=1305517710
+[12/CHECK]: http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/12/README.md
 
 See also [EES Hare/HA milestones](https://docs.google.com/document/d/1B46Rfw5mYHyjW1v8OwTIk_XfgK9f5Hk9XA8Evj3C1QY/edit) gdoc.
