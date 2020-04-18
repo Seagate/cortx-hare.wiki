@@ -1,5 +1,11 @@
 [[_TOC_]]
 
+## Setup client node
+###Run setup provisioner for a single node
+```
+sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S
+```
+
 ## Install s3cmd client
 
 ```sh
