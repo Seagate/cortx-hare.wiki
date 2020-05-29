@@ -197,7 +197,7 @@ a few minutes to settle.
 If `_start_` actions are still failing after the cleanup,
 [collect the logs](#reporting-bugs) and open a bug report.
 
-**** Node in Standby Mode
+### Node in Standby Mode
 
 A node in standby mode cannot host resources.
 
