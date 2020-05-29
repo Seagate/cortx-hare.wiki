@@ -9,15 +9,17 @@ The intended audience are **EES support engineers**.
 Early version of this article was included in the
 [EES Troubleshooting Guide](https://seagatetechnology-my.sharepoint.com/:w:/g/personal/mandar_d_joshi_seagate_com/EQbqyemGxGlDqDP0ieJfVSIBc26t1G9CLYAYEsAvkn1XOg?e=Yamw44).
 
-## Pacemaker
+## pcs status
 
 High availability (HA) of EES cluster is based on
 [Pacemaker](https://clusterlabs.org/pacemaker/) resource manager.
 
-The `pcs status` command shows current information about the cluster
-and resources.
+The `pcs status` command shows current information about the cluster and
+resources.  You'll use this command often.  Familiarize with its output,
+and be on the lookout for anomalies.
 
 <details>
+<summary>Sample output of <code>pcs status</code></summary>
 
 ```
 $ sudo pcs status
@@ -112,10 +114,12 @@ Daemon Status:
   pcsd: active/enabled
 ```
 
-</details>
+All systems green.  [Zarro boogs](https://en.wikipedia.org/wiki/Bugzilla#Zarro_Boogs) seen.
 
-:information_source:
-**Note:** some (most?) of `pcs` commands require superuser privileges.
+</details>
+<br>
+
+Note that some (most?) of `pcs` commands require superuser privileges.
 ```
 $ pcs status
 Error: cluster is not currently running on this node
@@ -173,7 +177,6 @@ Daemon Status:
 Failed `_monitor_` actions are harmless and can be ignored.
 
 :warning: Watch out for failed `_start_` actions.
-
 If the resource isn't starting, it's usually due to either a
 misconfiguration of the resource (can be debugged via the system
 log), or constraints preventing the resource from starting,
@@ -192,7 +195,7 @@ Any dependent services may be restarted as well.  Give the cluster
 a few minutes to settle.
 
 If `_start_` actions are still failing after the cleanup,
-[collect the logs](#XXX) and open a bug report.
+[collect the logs](#reporting-bugs) and open a bug report.
 
 **** Node in Standby Mode
 
