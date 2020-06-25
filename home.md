@@ -38,6 +38,7 @@ are OS processes.  Consul and hax processes “belong to Hare”.
 
 Date | Demo
 --- | ---
+2020-06-25 | [3-node VM setup](https://web.microsoftstream.com/video/d610531e-29f2-43ff-83ad-35c94ef7de60)
 2019-11-27 | [HA Failover & Failback PoC](https://drive.google.com/file/d/13dH_tIUf3ynu8OdTzT8FSSIW6buGiDt7/view)
 2019-11-12 | [System start & I/O. Failover](https://docs.google.com/presentation/d/1BxJtmlrM5jsRBXMU7sxOXe28DlKMy_iGfi4gudiV8WM/edit#slide=id.g6b02487f09_0_104)
 2019-10-16 | [hare-status/shutdown](https://drive.google.com/file/d/1PnSFpuisVQqsKVcpZ-JDhz75ZD4Zfzgz/view)
