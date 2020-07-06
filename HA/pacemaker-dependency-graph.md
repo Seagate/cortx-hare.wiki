@@ -96,7 +96,7 @@ node "Node 2" {
 cloud "CSM" {
     package csmkib as "csm-kibana" {
         [kibana-vip] --> [kibana] 
-        [kibana]     -> [csm-agent]
+        [kibana]     --> [csm-agent]
         [csm-agent]  --> [csm-web]
     }
     csmkib --* elssearchn1: <colocation>
@@ -110,6 +110,10 @@ cloud "SSPL" {
     [consul-c1] --> [sspl]
     [consul-c2] --> [sspl]
 
+}
+
+cloud "UDS" {
+    [uds] --left-* [csm-agent]: <colocation>
 }
 @enduml
 ```
