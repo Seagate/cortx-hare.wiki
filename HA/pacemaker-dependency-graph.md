@@ -8,7 +8,7 @@ The diagram below expresses the dependencies of resources created by `build-ees-
 skinparam defaultFontName "Ubuntu Mono"
 node "Node 1" {
     interface lnetn1 as "lnet"
-    interface meron1 as "mero-kernel"
+    interface motrn1 as "motr-kernel"
     interface ldapn1 as "ldap"
     interface s3authn1 as "s3auth"
     interface elssearchn1 as "els-search"
@@ -21,17 +21,16 @@ node "Node 1" {
 
     package "C1 group"{
         [ipc1] as "ip-c1"
-        ipc1        --> [lnet-c1]
-        [lnet-c1]   --> [consul-c1]
-        [consul-c1] --> [hax-c1]
-        [hax-c1]    --> [mero-confd-c1]
-        [mero-confd-c1] --> [mero-ios-c1]
+        ipc1        --> [consul-c1]
+        [consul-c1]   --> [lnet-c1]
+        [lnet-c1] --> [hax-c1]
+        [hax-c1]    --> [motr-confd-c1]
+        [motr-confd-c1] --> [motr-ios-c1]
     }
-    lnetn1 --> ipc1
-    [lnet-c1] --> meron1
-    meron1 --> [hax-c1]
+    [lnet-c1] --> motrn1
+    motrn1 --> [hax-c1]
     ldapn1 --> s3authn1
-    [mero-ios-c1] --> s3authn1
+    [motr-ios-c1] --> s3authn1
     elssearchn1 --> statsdn1
     s3authn1 --> s3serverN1
     s3authn1 *--- s3serverN1: <colocation>
@@ -40,7 +39,7 @@ node "Node 1" {
 }
 node "Node 2" {
     interface lnetn2 as "lnet"
-    interface meron2 as "mero-kernel"
+    interface motrn2 as "motr-kernel"
     interface ldapn2 as "ldap"
     interface s3authn2 as "s3auth"
     interface elssearchn2 as "els-search"
@@ -52,25 +51,26 @@ node "Node 2" {
     interface s3backprod2 as "s3backprod"
     package "C2 group"{
         [ipc2] as "ip-c2"
-        ipc2            --> [lnet-c2]
-        [lnet-c2]       --> [consul-c2]
-        [consul-c2]     ---> [hax-c2]
-        [hax-c2]        --> [mero-confd-c2]
-        [mero-confd-c2] --> [mero-ios-c2]
+        ipc2            --> [consul-c2]
+        [consul-c2]     --> [lnet-c2]
+        [lnet-c2]       ---> [hax-c2]
+        [hax-c2]        --> [motr-confd-c2]
+        [motr-confd-c2] --> [motr-ios-c2]
     }
-    lnetn2 ---> ipc2
-    lnetn1 --> ipc2
-    lnetn2 --> ipc1
-    [lnet-c2] --> meron2
-    meron2 ----> [hax-c2]
-    meron1 ----> [hax-c2]
-    meron2 ----> [hax-c1]
+    lnetn2 --right-> [lnet-c2]
+    lnetn1 --right-> [lnet-c1]
+    [lnet-c2] --> motrn2
+    [lnet-c1] ----> motrn2
+    [lnet-c2] ----> motrn1
+    motrn2 --right--> [hax-c2]
+    motrn1 ----> [hax-c2]
+    motrn2 ----> [hax-c1]
 
     ldapn2 --> s3authn2
     ldapn1 --> s3authn2
     ldapn2 --> s3authn1
 
-    [mero-ios-c2] --> s3authn2
+    [motr-ios-c2] --> s3authn2
     elssearchn2 ---> statsdn2
     elssearchn2 ----> statsdn1
     elssearchn1 ----> statsdn2
@@ -78,19 +78,19 @@ node "Node 2" {
     s3authn1 ---> s3serverN2
     s3authn2 ---> s3serverN1
     s3authn2 *--- s3serverN2 : <colocation>
-    rabbitmqn2 ---> s3backconsn2
-    rabbitmqn2 ---> s3backconsn1
+    rabbitmqn2 ----> s3backconsn2
+    rabbitmqn2 -----> s3backconsn1
     rabbitmqn1 ---> s3backconsn2
     s3backconsn2 ---> s3backprod2
     s3backconsn1 ---> s3backprod2
-    s3backconsn2 ---> s3backprod1
+    s3backconsn2 -left---> s3backprod1
 }
 
 [consul-c2] -----> [hax-c1]
-[consul-c1] --right--> [hax-c2]
+[consul-c1] ----> [hax-c2]
 
-[mero-confd-c2] ----> [mero-ios-c1]
-[mero-confd-c1] ----> [mero-ios-c2]
+[motr-confd-c2] ----> [motr-ios-c1]
+[motr-confd-c1] ----> [motr-ios-c2]
 
 
 cloud "CSM" {
@@ -107,9 +107,8 @@ cloud "CSM" {
 }
 
 cloud "SSPL" {
-    [consul-c1] --> [sspl]
-    [consul-c2] --> [sspl]
-
+    [consul-c1] --> [sspl-master]
+    [consul-c2] --> [sspl-master]
 }
 
 cloud "UDS" {
