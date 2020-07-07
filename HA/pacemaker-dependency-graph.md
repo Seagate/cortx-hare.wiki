@@ -7,6 +7,10 @@ Note: though `stonith-cN` resources are added by ees-prvsnr component, they are 
 
 @startuml
 skinparam defaultFontName "Ubuntu Mono"
+'Colors Definitions                                     
+!define _order #Red                                     
+!define _coloc #Blue
+
 node "srvnode-1" {
     interface lnetn1 as "lnet"
     interface motrn1 as "motr-kernel"
@@ -30,6 +34,8 @@ node "srvnode-1" {
         [hax-c1]    --> [motr-confd-c1]
         [motr-confd-c1] --> [motr-ios-c1]
     }
+    [freespacemon] as "motr-free-space-mon"
+
     [lnet-c1] --> motrn1
     motrn1 --> [hax-c1]
     ldapn1 --> s3authn1
@@ -39,6 +45,8 @@ node "srvnode-1" {
     s3authn1 *--- s3serverN1: <colocation>
     rabbitmqn1 --> s3backconsn1
     s3backconsn1 --> s3backprod1
+    [motr-ios-c1] -[_order]-> freespacemon: <order start>
+    [motr-ios-c1] -[_coloc]-* freespacemon: <colocation 1000>
 }
 node "srvnode-2" {
     interface lnetn2 as "lnet"
@@ -90,6 +98,8 @@ node "srvnode-2" {
     s3backconsn2 ---> s3backprod2
     s3backconsn1 ---> s3backprod2
     s3backconsn2 -left---> s3backprod1
+    [motr-ios-c2] -[_order]-> freespacemon: <order start>
+    [motr-ios-c2] -[_coloc]-* freespacemon: <colocation 1000>
 }
 
 [consul-c2] -----> [hax-c1]
