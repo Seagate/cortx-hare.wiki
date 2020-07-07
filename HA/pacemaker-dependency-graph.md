@@ -28,23 +28,23 @@ node "srvnode-1" {
 
     package "C1 group"{
         [ipc1] as "ip-c1"
-        ipc1        --> [consul-c1]
-        [consul-c1]   --> [lnet-c1]
-        [lnet-c1] --> [hax-c1]
-        [hax-c1]    --> [motr-confd-c1]
-        [motr-confd-c1] --> [motr-ios-c1]
+        ipc1        -[_order]-> [consul-c1]
+        [consul-c1]   -[_order]-> [lnet-c1]
+        [lnet-c1] -[_order]-> [hax-c1]
+        [hax-c1]    -[_order]-> [motr-confd-c1]
+        [motr-confd-c1] -[_order]-> [motr-ios-c1]
     }
     [freespacemon] as "motr-free-space-mon"
 
-    [lnet-c1] --> motrn1
-    motrn1 --> [hax-c1]
-    ldapn1 --> s3authn1
-    [motr-ios-c1] --> s3authn1
-    elssearchn1 --> statsdn1
-    s3authn1 --> s3serverN1
-    s3authn1 *--- s3serverN1: <colocation>
-    rabbitmqn1 --> s3backconsn1
-    s3backconsn1 --> s3backprod1
+    [lnet-c1] -[_order]-> motrn1
+    motrn1 -[_order]-> [hax-c1]
+    ldapn1 -[_order]-> s3authn1
+    [motr-ios-c1] -[_order]-> s3authn1
+    elssearchn1 -[_order]-> statsdn1
+    s3authn1 -[_order]-> s3serverN1
+    s3authn1 *-[_coloc]-- s3serverN1: <colocation>
+    rabbitmqn1 -[_order]-> s3backconsn1
+    s3backconsn1 -[_order]-> s3backprod1
     [motr-ios-c1] -[_order]-> freespacemon: <order start>
     [motr-ios-c1] -[_coloc]-* freespacemon: <colocation 1000>
 }
@@ -65,70 +65,70 @@ node "srvnode-2" {
 
     package "C2 group"{
         [ipc2] as "ip-c2"
-        ipc2            --> [consul-c2]
-        [consul-c2]     --> [lnet-c2]
-        [lnet-c2]       ---> [hax-c2]
-        [hax-c2]        --> [motr-confd-c2]
-        [motr-confd-c2] --> [motr-ios-c2]
+        ipc2            -[_order]-> [consul-c2]
+        [consul-c2]     -[_order]-> [lnet-c2]
+        [lnet-c2]       --[_order]-> [hax-c2]
+        [hax-c2]        -[_order]-> [motr-confd-c2]
+        [motr-confd-c2] -[_order]-> [motr-ios-c2]
     }
-    lnetn2 --right-> [lnet-c2]
-    lnetn1 --right-> [lnet-c1]
-    [lnet-c2] --> motrn2
-    [lnet-c1] ----> motrn2
-    [lnet-c2] ----> motrn1
-    motrn2 --right--> [hax-c2]
-    motrn1 ----> [hax-c2]
-    motrn2 ----> [hax-c1]
+    lnetn2 -[_order]right-> [lnet-c2]
+    lnetn1 -[_order]right-> [lnet-c1]
+    [lnet-c2] -[_order]-> motrn2
+    [lnet-c1] ---[_order]-> motrn2
+    [lnet-c2] ---[_order]-> motrn1
+    motrn2 --[_order]right--> [hax-c2]
+    motrn1 ---[_order]-> [hax-c2]
+    motrn2 ---[_order]-> [hax-c1]
 
-    ldapn2 --> s3authn2
-    ldapn1 --> s3authn2
-    ldapn2 --> s3authn1
+    ldapn2 -[_order]-> s3authn2
+    ldapn1 -[_order]-> s3authn2
+    ldapn2 -[_order]-> s3authn1
 
-    [motr-ios-c2] --> s3authn2
-    elssearchn2 ---> statsdn2
-    elssearchn2 ----> statsdn1
-    elssearchn1 ----> statsdn2
-    s3authn2 --> s3serverN2
-    s3authn1 ---> s3serverN2
-    s3authn2 ---> s3serverN1
-    s3authn2 *--- s3serverN2 : <colocation>
-    rabbitmqn2 ----> s3backconsn2
-    rabbitmqn2 -----> s3backconsn1
-    rabbitmqn1 ---> s3backconsn2
-    s3backconsn2 ---> s3backprod2
-    s3backconsn1 ---> s3backprod2
-    s3backconsn2 -left---> s3backprod1
+    [motr-ios-c2] -[_order]-> s3authn2
+    elssearchn2 --[_order]-> statsdn2
+    elssearchn2 ---[_order]-> statsdn1
+    elssearchn1 ---[_order]-> statsdn2
+    s3authn2 -[_order]-> s3serverN2
+    s3authn1 --[_order]-> s3serverN2
+    s3authn2 --[_order]-> s3serverN1
+    s3authn2 *-[_coloc]-- s3serverN2 : <colocation>
+    rabbitmqn2 ---[_order]-> s3backconsn2
+    rabbitmqn2 ----[_order]-> s3backconsn1
+    rabbitmqn1 -[_order]--> s3backconsn2
+    s3backconsn2 --[_order]-> s3backprod2
+    s3backconsn1 --[_order]-> s3backprod2
+    s3backconsn2 -[_order]left---> s3backprod1
     [motr-ios-c2] -[_order]-> freespacemon: <order start>
     [motr-ios-c2] -[_coloc]-* freespacemon: <colocation 1000>
 }
 
-[consul-c2] -----> [hax-c1]
-[consul-c1] ----> [hax-c2]
+[consul-c2] ---[_order]--> [hax-c1]
+[consul-c1] --[_order]--> [hax-c2]
 
-[motr-confd-c2] ----> [motr-ios-c1]
-[motr-confd-c1] ----> [motr-ios-c2]
+[motr-confd-c2] --[_order]--> [motr-ios-c1]
+[motr-confd-c1] --[_order]--> [motr-ios-c2]
 
 
 cloud "CSM" {
     package csmkib as "csm-kibana" {
-        [kibana-vip] --> [kibana] 
-        [kibana]     --> [csm-agent]
-        [csm-agent]  --> [csm-web]
+        [kibana-vip] -[_order]-> [kibana] 
+        [kibana]     -[_order]-> [csm-agent]
+        [csm-agent]  -[_order]-> [csm-web]
     }
-    csmkib --* elssearchn1: <colocation>
-    csmkib -----* elssearchn2: <colocation>
-    csmkib ----* [consul-c1]: <colocation>
-    csmkib ----* rabbitmqn1: <colocation>
-    csmkib ----* rabbitmqn2: <colocation>
+    csmkib -[_coloc]-* elssearchn1: <colocation>
+    csmkib --[_coloc]---* elssearchn2: <colocation>
+    csmkib --[_coloc]--* [consul-c1]: <colocation>
+    csmkib --[_coloc]--* rabbitmqn1: <colocation>
+    csmkib --[_coloc]--* rabbitmqn2: <colocation>
 }
 
 cloud "SSPL" {
-    [consul-c1] --> [sspl-master]
-    [consul-c2] --> [sspl-master]
+    [consul-c1] -[_order]-> [sspl-master]
+    [consul-c2] -[_order]-> [sspl-master]
 }
 
 cloud "UDS" {
-    [uds] --left-* [csm-agent]: <colocation>
+    [uds] --[_coloc]left-* [csm-agent]: <colocation>
 }
 @enduml
 ```
