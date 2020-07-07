@@ -6,7 +6,7 @@ The diagram below expresses the dependencies of resources created by `build-ees-
 
 @startuml
 skinparam defaultFontName "Ubuntu Mono"
-node "Node 1" {
+node "srvnode-1" {
     interface lnetn1 as "lnet"
     interface motrn1 as "motr-kernel"
     interface ldapn1 as "ldap"
@@ -39,7 +39,7 @@ node "Node 1" {
     rabbitmqn1 --> s3backconsn1
     s3backconsn1 --> s3backprod1
 }
-node "Node 2" {
+node "srvnode-2" {
     interface lnetn2 as "lnet"
     interface motrn2 as "motr-kernel"
     interface ldapn2 as "ldap"
