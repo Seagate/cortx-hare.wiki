@@ -1,6 +1,7 @@
 # Pacemaker Resource Dependency Graph
 
-The diagram below expresses the dependencies of resources created by `build-ees-ha*` scripts.
+The diagram below expresses the dependencies of resources created by `build-ees-ha*` scripts.  
+Note: though `stonith-cN` resources are added by ees-prvsnr component, they are still part of pacemaker cluster.
 
 ```plantuml
 
