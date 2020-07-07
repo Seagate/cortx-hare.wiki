@@ -19,6 +19,8 @@ node "Node 1" {
     interface s3backconsn1 as "s3backcons"
     interface s3backprod1 as "s3backprod"
 
+    [stonith2] as "stonith-c2"
+
     package "C1 group"{
         [ipc1] as "ip-c1"
         ipc1        --> [consul-c1]
@@ -49,6 +51,9 @@ node "Node 2" {
     interface rabbitmqn2 as "rabbitmq"
     interface s3backconsn2 as "s3backcons"
     interface s3backprod2 as "s3backprod"
+
+    [stonith1] as "stonith-c1"
+
     package "C2 group"{
         [ipc2] as "ip-c2"
         ipc2            --> [consul-c2]
