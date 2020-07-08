@@ -21,7 +21,7 @@ node "srvnode-1" {
     interface haproxyn1 as "haproxy"
     cloud s3serverN1 as "s3server-c1-{M}"
     interface rabbitmqn1 as "rabbitmq"
-    [s3backconsn1] as "s3backcons-c1"
+    [s3backcons-c1\nattr:s3backcons-running] as s3backconsn1
     interface s3backprod1 as "s3backprod"
 
     [stonith2] as "stonith-c2"
@@ -47,6 +47,7 @@ node "srvnode-1" {
     rabbitmqn1 -[_order]-> s3backconsn1
     s3backconsn1 -[_order]-> s3backprod1
     s3backprod1 -[_coloc]-* s3backconsn1: <colocation 50000>
+    s3backprod1 -[_coloc]-* s3backconsn1: <srvnode-1 location rule>
     [motr-ios-c1] -[_order]-> freespacemon: <order start>
     [motr-ios-c1] -[_coloc]-* freespacemon: <colocation 1000>
 }
@@ -59,7 +60,7 @@ node "srvnode-2" {
     interface haproxyn2 as "haproxy"
     cloud s3serverN2 as "s3server-c2-{N}"
     interface rabbitmqn2 as "rabbitmq"
-    [s3backconsn2] as "s3backcons-c2"
+    [s3backcons-c2\nattr:s3backcons-running] as s3backconsn2
     interface motrn2 as "motr-kernel"
     interface s3backprod2 as "s3backprod"
 
@@ -102,6 +103,7 @@ node "srvnode-2" {
     s3backconsn1 --[_order]-> s3backprod2
     s3backconsn2 -[_order]left---> s3backprod1
     s3backprod2 -[_coloc]right-* s3backconsn2: <colocaton 50000>
+    s3backprod2 -[_coloc]right-* s3backconsn2: <srvnode-2 location rule>
     [motr-ios-c2] -[_order]-> freespacemon: <order start>
     [motr-ios-c2] -[_coloc]-* freespacemon: <colocation 1000>
 }
