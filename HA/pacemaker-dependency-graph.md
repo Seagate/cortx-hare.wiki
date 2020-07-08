@@ -45,6 +45,7 @@ node "srvnode-1" {
     s3authn1 *-[_coloc]-- s3serverN1: <colocation>
     rabbitmqn1 -[_order]-> s3backconsn1
     s3backconsn1 -[_order]-> s3backprod1
+    s3backprod1 -[_coloc]-* s3backconsn1: <colocation 50000>
     [motr-ios-c1] -[_order]-> freespacemon: <order start>
     [motr-ios-c1] -[_coloc]-* freespacemon: <colocation 1000>
 }
@@ -98,6 +99,7 @@ node "srvnode-2" {
     s3backconsn2 --[_order]-> s3backprod2
     s3backconsn1 --[_order]-> s3backprod2
     s3backconsn2 -[_order]left---> s3backprod1
+    s3backprod2 -[_coloc]right-* s3backconsn2: <colocaton 50000>
     [motr-ios-c2] -[_order]-> freespacemon: <order start>
     [motr-ios-c2] -[_coloc]-* freespacemon: <colocation 1000>
 }
