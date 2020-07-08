@@ -56,10 +56,10 @@ node "srvnode-2" {
     interface ldapn2 as "ldap"
     interface s3authn2 as "s3auth"
     interface elssearchn2 as "els-search"
+    interface rabbitmqn2 as "rabbitmq"
     interface statsdn2 as "statsd"
     interface haproxyn2 as "haproxy"
     cloud s3serverN2 as "s3server-c2-{N}"
-    interface rabbitmqn2 as "rabbitmq"
     [s3backcons-c2\nattr:s3backcons-running] as s3backconsn2
     interface motrn2 as "motr-kernel"
     interface s3backprod2 as "s3backprod"
@@ -89,9 +89,9 @@ node "srvnode-2" {
     ldapn2 -[_order]-> s3authn1
 
     [motr-ios-c2] -[_order]-> s3authn2
-    elssearchn2 --[_order]-> statsdn2
-    elssearchn2 ---[_order]-> statsdn1
-    elssearchn1 ---[_order]-> statsdn2
+    elssearchn2 -[_order]-> statsdn2
+    elssearchn2 -[_order]-> statsdn1
+    elssearchn1 -[_order]-> statsdn2
     s3authn2 -[_order]-> s3serverN2
     s3authn1 --[_order]-> s3serverN2
     s3authn2 --[_order]-> s3serverN1
