@@ -121,7 +121,8 @@ cloud "CSM" {
     }
     csmkib -[_coloc]-* elssearchn1: <colocation>
     csmkib --[_coloc]---* elssearchn2: <colocation>
-    csmkib --[_coloc]--* consulc1: <colocation>
+    csmkib --[_coloc]--* consulc1: <srvnode-1 location rule>
+    csmkib --[_coloc]--* consulc2: <srvnode-2 location rule>
     csmkib --[_coloc]--* rabbitmqn1: <colocation>
     csmkib --[_coloc]--* rabbitmqn2: <colocation>
 }
