@@ -21,7 +21,7 @@ node "srvnode-1" {
     interface haproxyn1 as "haproxy"
     cloud s3serverN1 as "s3server-c1-{M}"
     interface rabbitmqn1 as "rabbitmq"
-    interface s3backconsn1 as "s3backcons"
+    [s3backconsn1] as "s3backcons-c1"
     interface s3backprod1 as "s3backprod"
 
     [stonith2] as "stonith-c2"
@@ -58,7 +58,7 @@ node "srvnode-2" {
     interface haproxyn2 as "haproxy"
     cloud s3serverN2 as "s3server-c2-{N}"
     interface rabbitmqn2 as "rabbitmq"
-    interface s3backconsn2 as "s3backcons"
+    [s3backconsn2] as "s3backcons-c2"
     interface s3backprod2 as "s3backprod"
 
     [stonith1] as "stonith-c1"
