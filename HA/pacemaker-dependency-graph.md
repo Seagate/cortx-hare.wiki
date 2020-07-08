@@ -51,7 +51,6 @@ node "srvnode-1" {
 }
 node "srvnode-2" {
     interface lnetn2 as "lnet"
-    interface motrn2 as "motr-kernel"
     interface ldapn2 as "ldap"
     interface s3authn2 as "s3auth"
     interface elssearchn2 as "els-search"
@@ -60,6 +59,7 @@ node "srvnode-2" {
     cloud s3serverN2 as "s3server-c2-{N}"
     interface rabbitmqn2 as "rabbitmq"
     [s3backconsn2] as "s3backcons-c2"
+    interface motrn2 as "motr-kernel"
     interface s3backprod2 as "s3backprod"
 
     [stonith1] as "stonith-c1"
@@ -77,7 +77,7 @@ node "srvnode-2" {
     [lnet-c2] -[_order]-> motrn2
     [lnet-c1] ---[_order]-> motrn2
     [lnet-c2] ---[_order]-> motrn1
-    motrn2 --[_order]right--> [hax-c2]
+    motrn2 --[_order]--> [hax-c2]
     motrn1 ---[_order]-> [hax-c2]
     motrn2 ---[_order]-> [hax-c1]
 
