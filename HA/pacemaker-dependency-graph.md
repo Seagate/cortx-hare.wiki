@@ -28,8 +28,9 @@ node "srvnode-1" {
 
     package "C1 group"{
         [ipc1] as "ip-c1"
+        [consul-c1\nattr: consul-c1-running] as consulc1
         ipc1        -[_order]-> [consul-c1]
-        [consul-c1]   -[_order]-> [lnet-c1]
+        consulc1   -[_order]-> [lnet-c1]
         [lnet-c1] -[_order]-> [hax-c1]
         [hax-c1]    -[_order]-> [motr-confd-c1]
         [motr-confd-c1] -[_order]-> [motr-ios-c1]
@@ -66,8 +67,9 @@ node "srvnode-2" {
 
     package "C2 group"{
         [ipc2] as "ip-c2"
-        ipc2            -[_order]-> [consul-c2]
-        [consul-c2]     -[_order]-> [lnet-c2]
+        [consul-c2\nattr: consul-c2-running] as consulc2
+        ipc2            -[_order]-> consulc2
+        consulc2        -[_order]-> [lnet-c2]
         [lnet-c2]       --[_order]-> [hax-c2]
         [hax-c2]        -[_order]-> [motr-confd-c2]
         [motr-confd-c2] -[_order]-> [motr-ios-c2]
@@ -104,8 +106,8 @@ node "srvnode-2" {
     [motr-ios-c2] -[_coloc]-* freespacemon: <colocation 1000>
 }
 
-[consul-c2] ---[_order]--> [hax-c1]
-[consul-c1] --[_order]--> [hax-c2]
+consulc2 ---[_order]--> [hax-c1]
+consulc1 --[_order]--> [hax-c2]
 
 [motr-confd-c2] --[_order]--> [motr-ios-c1]
 [motr-confd-c1] --[_order]--> [motr-ios-c2]
@@ -119,14 +121,14 @@ cloud "CSM" {
     }
     csmkib -[_coloc]-* elssearchn1: <colocation>
     csmkib --[_coloc]---* elssearchn2: <colocation>
-    csmkib --[_coloc]--* [consul-c1]: <colocation>
+    csmkib --[_coloc]--* consulc1: <colocation>
     csmkib --[_coloc]--* rabbitmqn1: <colocation>
     csmkib --[_coloc]--* rabbitmqn2: <colocation>
 }
 
 cloud "SSPL" {
-    [consul-c1] -[_order]-> [sspl-master]
-    [consul-c2] -[_order]-> [sspl-master]
+    consulc1 -[_order]-> [sspl-master]
+    consulc2 -[_order]-> [sspl-master]
 }
 
 cloud "UDS" {
