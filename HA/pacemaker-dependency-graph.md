@@ -42,7 +42,7 @@ node "srvnode-1" {
     [motr-ios-c1] -[_order]-> s3authn1
     elssearchn1 -[_order]-> statsdn1
     s3authn1 -[_order]-> s3serverN1
-    s3authn1 *-[_coloc]-- s3serverN1: <colocation>
+    s3authn1 *-[_coloc]-- s3serverN1: <colocation INF>
     rabbitmqn1 -[_order]-> s3backconsn1
     s3backconsn1 -[_order]-> s3backprod1
     s3backprod1 -[_coloc]-* s3backconsn1: <colocation 50000>
@@ -92,7 +92,7 @@ node "srvnode-2" {
     s3authn2 -[_order]-> s3serverN2
     s3authn1 --[_order]-> s3serverN2
     s3authn2 --[_order]-> s3serverN1
-    s3authn2 *-[_coloc]-- s3serverN2 : <colocation>
+    s3authn2 *-[_coloc]-- s3serverN2 : <colocation INF>
     rabbitmqn2 ---[_order]-> s3backconsn2
     rabbitmqn2 ----[_order]-> s3backconsn1
     rabbitmqn1 -[_order]--> s3backconsn2
