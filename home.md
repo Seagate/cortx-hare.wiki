@@ -5,25 +5,21 @@ process for contributions.
 
 Cluster bootstrap procedure is described in [6/BOOT][].
 
-[6/BOOT]: http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/6/README.md
-[9/PC3]: http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/9/README.md
+[6/BOOT]: https://github.com/Seagate/cortx-hare/blob/dev/rfc/6/README.md
+[9/PC3]: https://github.com/Seagate/cortx-hare/blob/dev/rfc/9/README.md
 
 # Specifications
 
-We collect [specifications](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc)
-for APIs, file formats, wire protocols, and processes.
+We collect [specifications](https://github.com/Seagate/cortx-hare/tree/dev/rfc) for APIs, file formats, wire protocols, and processes.
 
 # What's inside the repo
 
-[hare repository](http://gitlab.mero.colo.seagate.com/mero/hare/tree/master) contains:
-- [`cfgen`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/3/README.md)
-  configuration generator
-- [CI scripts](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/ci/README.md)
-- [`hax`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/5/README.md) bridge daemon
-- [`hctl`](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc/11/README.md) CLI tool
-- `utils/build-ees-ha*` &mdash; [Pacemaker](https://clusterlabs.org/pacemaker/doc/en-US/Pacemaker/2.0/html-single/Clusters_from_Scratch/index.html#_what_is_emphasis_pacemaker_emphasis) HA scripts
+[cortx-hare repository](https://github.com/seagate/cortx-hare) contains:
+- [`cfgen`](https://github.com/Seagate/cortx-hare/blob/dev/rfc/18/README.md) configuration generator
+- [`hax`](https://github.com/Seagate/cortx-hare/blob/dev/rfc/5/README.md) bridge daemon
+- [`hctl`](https://github.com/Seagate/cortx-hare/blob/dev/rfc/11/README.md) CLI tool
 - `utils/hare-*` &mdash; subcommands of the `hctl` CLI tool
-- [RFCs](http://gitlab.mero.colo.seagate.com/mero/hare/blob/master/rfc)
+- [RFCs](https://github.com/Seagate/cortx-hare/tree/dev/rfc)
 - systemd files
 
 # EES dual-node setup
