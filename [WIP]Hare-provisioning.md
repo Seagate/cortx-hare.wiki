@@ -35,9 +35,22 @@ optional arguments:
   --config CONFIG_URL   Configure Hare
 ```
 ### Hare provisioning
-A typical sequence of execution is the same as mentioned in hare [setup.yaml](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml).
+A typical sequence of execution is as mentioned in hare [setup.yaml](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml).
 
 #### Post-install
-* Validates if pre requisites are met.
+Validates if [pre requisites](https://github.com/Seagate/cortx-hare/wiki/%5BWIP%5DHare-provisioning#pre-requisites) are met.
+Conf-store keys:
+None
+
+#### Config
+Generates hare and motr [cluster description file](https://github.com/Seagate/cortx-hare/blob/main/rfc/3/README.md#cluster-description-file-cdf) using [conf-store](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store).
+Conf-store keys:
+```
+cluster>server_nodes
+cluster>{nodename}>network>data>public_interfaces
+cluster>{name}>hostname
+cluster>{name}>storage>data_devices
+cluster>{name}>storage>metadata_devices
+```
 
 
