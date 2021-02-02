@@ -155,5 +155,7 @@ To be implemented
 #### Support Bundle
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --support_bundle
+Cluster is not running
+Created /tmp/hare/hare_ssc-vm-1623.tar.gz
 ```
 Runs `hctl reportbug` command to generate hare support bundle.
