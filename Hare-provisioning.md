@@ -46,9 +46,6 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 * Reports any unavailable features for a given setup. This requires [cortx-prvsnr](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/Cortx-ProvisionerQuickstartGuide.md#15-virtual-machines) to be installed as this sub command uses provisioner cli to fetch the setup (virtual or physical) information.
 * Installs Hare logrotate configuration files.
 
-Conf-store keys:
-None
-
 #### Config
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --config 'json:///tmp/exampleV2.json' --filename '/var/lib/hare/cluster.yaml'
