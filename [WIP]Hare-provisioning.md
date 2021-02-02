@@ -11,6 +11,7 @@ Few points to note,
 * hare_setup utility does not install the above mention pre requisites but assumes they are already installed and performs required validation checks.
 * Although every sub command is idempotent, it has pre requisites of its own which are implemented in the form of validation checks.
 * Due to the nature of operations performed, some of the sub commands have a limitation that they cannot be executed in parallel on multiple nodes in a cluster.
+* Uses [conf-store](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store) module provided by cortx-py-utils.
 
 #### Utility
 ```
@@ -34,6 +35,9 @@ optional arguments:
   --config CONFIG_URL   Configure Hare
 ```
 ### Hare provisioning
+A typical sequence of execution is the same as mentioned in hare [setup.yaml](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml).
+
 #### Post-install
+* Validates if pre requisites are met.
 
 
