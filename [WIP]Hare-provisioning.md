@@ -6,6 +6,12 @@
 #### [Hare](https://github.com/Seagate/cortx-hare#installation)
 
 ### Hare setup
+Hare setup utility (hare_setup) comprises of sub commands (as below) that help to provision cortx-hare and configure cortx-motr such that the corresponding hare and motr services are ready to start. This utility can be used to provision cortx-hare in virtual as well as physical cluster environments.
+Few points to note,
+* hare_setup utility does not install the above mention pre requisites but assumes they are already installed and performs required validation checks.
+* Although every sub command is idempotent, it has pre requisites of its own which are implemented in the form of validation checks.
+* Due to the nature of operations performed, some of the sub commands have a limitation that they cannot be executed in parallel on multiple nodes in a cluster.
+
 #### Utility
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --help
@@ -27,3 +33,7 @@ optional arguments:
   --filename FILENAME   Full path to the CDF file to generate at this stage.
   --config CONFIG_URL   Configure Hare
 ```
+### Hare provisioning
+#### Post-install
+
+
