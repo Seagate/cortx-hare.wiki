@@ -121,7 +121,7 @@ Cluster is not running
   * [Configure](https://github.com/Seagate/cortx-hare/blob/main/rfc/6/README.md) and initialize cortx-motr.
 * Shuts down the hare and motr cluster once initialization is complete.
 
-Note:
+**Note**:
 Only one node in a cluster can execute the init section at any given instance because hctl bootstrap is a cluster wide operation.
 
 #### Test
