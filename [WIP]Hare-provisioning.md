@@ -40,6 +40,9 @@ optional arguments:
 A typical sequence of execution is as mentioned in hare [setup.yaml](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml).
 
 #### Post-install
+```
+/opt/seagate/cortx/hare/bin/hare_setup --report-unavailable-features --post_install
+```
 * Validates if mandatory [pre requisites](https://github.com/Seagate/cortx-hare/wiki/%5BWIP%5DHare-provisioning#pre-requisites) are met.
 * Reports any unavailable features for a given setup. This requires [cortx-prvsnr](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/Cortx-ProvisionerQuickstartGuide.md#15-virtual-machines) to be installed as this sub command uses provisioner cli to fetch the setup (virtual or physical) information.
 * Installs Hare logrotate configuration files.
@@ -48,6 +51,9 @@ Conf-store keys:
 None
 
 #### Config
+```
+/opt/seagate/cortx/hare/bin/hare_setup --config 'json:///tmp/exampleV2.json' --filename '/var/lib/hare/cluster.yaml'
+```
 Generates hare and motr [cluster description file](https://github.com/Seagate/cortx-hare/blob/main/rfc/3/README.md#cluster-description-file-cdf) using [conf-store](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store).
 
 Conf-store keys:
@@ -58,3 +64,77 @@ cluster>{name}>hostname
 cluster>{name}>storage>data_devices
 cluster>{name}>storage>metadata_devices
 ```
+
+#### Init
+```
+[root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup --init
+Cluster is not running
+2021-02-02 13:14:34: Generating cluster configuration... OK
+2021-02-02 13:14:35: Starting Consul server on this node........ OK
+2021-02-02 13:14:40: Importing configuration into the KV store... OK
+2021-02-02 13:14:40: Starting Consul on other nodes... OK
+2021-02-02 13:14:41: Updating Consul configuraton from the KV store... OK
+2021-02-02 13:14:43: Waiting for the RC Leader to get elected...... OK
+2021-02-02 13:14:46: Starting Motr (phase1, mkfs)... OK
+2021-02-02 13:14:53: Starting Motr (phase1, m0d)... OK
+2021-02-02 13:15:05: Starting Motr (phase2, mkfs)... OK
+2021-02-02 13:15:12: Starting Motr (phase2, m0d)... OK
+2021-02-02 13:15:25: Starting S3 servers (phase3)... OK
+2021-02-02 13:15:28: Checking health of services... OK
+Stopping s3server@0x7200000000000001:0x1d at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x20 at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x23 at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x26 at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x29 at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x2c at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x2f at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x32 at ssc-vm-1623.colo.seagate.com...
+Stopped s3server@0x7200000000000001:0x1d at ssc-vm-1623.colo.seagate.com
+Stopping s3server@0x7200000000000001:0x35 at ssc-vm-1623.colo.seagate.com...
+Stopped s3server@0x7200000000000001:0x20 at ssc-vm-1623.colo.seagate.com
+Stopping s3server@0x7200000000000001:0x38 at ssc-vm-1623.colo.seagate.com...
+Stopped s3server@0x7200000000000001:0x2f at ssc-vm-1623.colo.seagate.com
+Stopping s3server@0x7200000000000001:0x3b at ssc-vm-1623.colo.seagate.com...
+Stopped s3server@0x7200000000000001:0x38 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x2c at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x35 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x32 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x3b at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x26 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x23 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x29 at ssc-vm-1623.colo.seagate.com
+Stopping m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com...
+Stopped m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com
+Stopping m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com...
+Stopped m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com
+Stopping hare-hax at ssc-vm-1623.colo.seagate.com...
+Stopped hare-hax at ssc-vm-1623.colo.seagate.com
+Stopping hare-consul-agent at ssc-vm-1623.colo.seagate.com...
+Stopped hare-consul-agent at ssc-vm-1623.colo.seagate.com
+Shutting down RC Leader at ssc-vm-1623.colo.seagate.com...
+**ERROR**
+Cluster is not running
+```
+* Checks if cluster is already running, if yes, shuts down the running cluster.
+* Executes [hctl bootstrap](https://github.com/Seagate/cortx-hare/blob/main/rfc/11/README.md#cluster-bootstrap) to,
+* Generate hare [configuration files](https://github.com/Seagate/cortx-hare/blob/main/rfc/18/README.md#output-files) and initialize hare Consul KV.
+* [Configure](https://github.com/Seagate/cortx-hare/blob/main/rfc/6/README.md) and initialize cortx-motr.
+* Shuts down the hare and motr cluster once initialization is complete.
+
+Note:
+Only one node in a cluster can execute the init section at any given instance because hctl bootstrap is a cluster wide operation.
+
+#### Test
+Runs hare sanity tests to validate the cluster configuration.
+
+#### Upgrade
+To be implemented
+
+#### Reset
+* Resets hare and motr configuration.
+* Deletes existing hare log files.
+
+#### Cleanup
+* Deletes test data and unwanted log files.
+
+#### 
