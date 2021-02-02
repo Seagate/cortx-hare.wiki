@@ -125,16 +125,35 @@ Note:
 Only one node in a cluster can execute the init section at any given instance because hctl bootstrap is a cluster wide operation.
 
 #### Test
+```
+/opt/seagate/cortx/hare/bin/hare_setup --test
+```
 Runs hare sanity tests to validate the cluster configuration.
 
 #### Upgrade
 To be implemented
 
 #### Reset
+```
+/opt/seagate/cortx/hare/bin/hare_setup --reset
+```
 * Resets hare and motr configuration.
 * Deletes existing hare log files.
 
 #### Cleanup
+```
+/opt/seagate/cortx/hare/bin/hare_setup --cleanup
+```
 * Deletes test data and unwanted log files.
 
-#### 
+#### Backup
+To be implemented
+
+#### Restore
+To be implemented
+
+#### Support Bundle
+```
+/opt/seagate/cortx/hare/bin/hare_setup --support_bundle
+```
+Runs `hctl reportbug` command to generate hare support bundle.
