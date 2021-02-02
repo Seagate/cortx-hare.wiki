@@ -117,8 +117,8 @@ Cluster is not running
 ```
 * Checks if cluster is already running, if yes, shuts down the running cluster.
 * Executes [hctl bootstrap](https://github.com/Seagate/cortx-hare/blob/main/rfc/11/README.md#cluster-bootstrap) to,
-* * Generate hare [configuration files](https://github.com/Seagate/cortx-hare/blob/main/rfc/18/README.md#output-files) and initialize hare Consul KV.
-* * [Configure](https://github.com/Seagate/cortx-hare/blob/main/rfc/6/README.md) and initialize cortx-motr.
+  * Generate hare [configuration files](https://github.com/Seagate/cortx-hare/blob/main/rfc/18/README.md#output-files) and initialize hare Consul KV.
+  * [Configure](https://github.com/Seagate/cortx-hare/blob/main/rfc/6/README.md) and initialize cortx-motr.
 * Shuts down the hare and motr cluster once initialization is complete.
 
 Note:
