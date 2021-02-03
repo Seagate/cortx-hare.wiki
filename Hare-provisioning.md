@@ -165,7 +165,7 @@ Failed to fetch data from provisioner ([Errno 2] No such file or directory: 'pro
 Presently by default hare_setup tries to configure hare logrotate which invokes `provisioner` api. Thus if provisioner cli is not installed, hare_setup throws this error. But this does not mean that the corresponding hare_setup command failed. So either cortx-prvsnr cli needs to be installed or the error can be ignored by the user.
 This problem is being worked upon in https://github.com/Seagate/cortx-hare/pull/1489, so further builds may not have this issue.
 
-2. Hare bootstrap failure in `init` section
+2. Invalid device paths
 ```
 [root@ssc-vm-1623:cortx-hare-1] hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
 2021-02-03 11:36:10: Generating cluster configuration...Traceback (most recent call last):
