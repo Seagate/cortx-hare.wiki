@@ -160,3 +160,5 @@ Runs `hctl reportbug` command to generate hare support bundle.
 [Mini provisioner specifications](https://seagatetechnology.sharepoint.com/:w:/r/sites/gteamdrv1/tdrive1224/_layouts/15/Doc.aspx?sourcedoc=%7B41048EAD-3E48-4163-B9CC-69A04FE7E67B%7D&file=Mini-Provisioner%20Specifications.docx&wdOrigin=OFFICECOM-WEB.MAIN.REC&ct=1612294722818&action=default&mobileredirect=true)
 
 [Hare mini provisioning rfc](https://github.com/Seagate/cortx-hare/blob/main/rfc/20/README.md)
+
+:film\_projector: [Watch the demo](https://seagatetechnology.sharepoint.com/:v:/r/sites/gteamdrv1/tdrive1224/Demo/CORTXv2/PI-8/Mini-Provisioner-Hare.mkv?csf=1&web=1&e=8EKfTz)
