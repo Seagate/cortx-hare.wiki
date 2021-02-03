@@ -156,6 +156,84 @@ Created /tmp/hare/hare_ssc-vm-1623.tar.gz
 ```
 Runs `hctl reportbug` command to generate hare support bundle.
 
+### Trouble shooting
+1. Any hare_setup subcommand executed generates `provisioner not found` error
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup --post_install
+Failed to fetch data from provisioner ([Errno 2] No such file or directory: 'provisioner': 'provisioner')
+```
+Presently by default hare_setup tries to configure hare logrotate which invokes `provisioner` api. Thus if provisioner cli is not installed, hare_setup throws this error. But this does not mean that the corresponding hare_setup command failed. So either cortx-prvsnr cli needs to be installed or the error can be ignored by the user.
+This problem is being worked upon in https://github.com/Seagate/cortx-hare/pull/1489, so further builds may not have this issue.
+
+2. Hare bootstrap failure in `init` section
+```
+[root@ssc-vm-1623:cortx-hare-1] hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
+2021-02-03 11:36:10: Generating cluster configuration...Traceback (most recent call last):
+  File "<string>", line 13, in <module>
+  File "<string>", line 13, in <listcomp>
+  File "<string>", line 7, in blockdev_size
+FileNotFoundError: [Errno 2] No such file or directory: '/dev/sdx'
+Traceback (most recent call last):
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 1757, in <module>
+    main()
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 132, in main
+    enrich_cluster_desc(cluster_desc, opts.mock)
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 226, in enrich_cluster_desc
+    m0d['io_disks']['data'])
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 463, in get_disks
+    'sudo', 'python3', '-c', code))]
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 408, in run_command
+    timeout=15).decode()
+  File "/usr/lib64/python3.6/subprocess.py", line 356, in check_output
+    **kwargs).stdout
+  File "/usr/lib64/python3.6/subprocess.py", line 438, in run
+    output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('sudo', 'python3', '-c', "import io\nimport os\n\n# os.path.getsize() and os.stat().st_size don't work well with loop devices,\n# they always return 0.\ndef blockdev_size(path):\n    with open(path, 'rb') as f:\n        return f.seek(0, io.SEEK_END)\n\nprint([dict(path=path,\n            size=blockdev_size(path),\n            blksize=os.stat(path).st_blksize)\n       for path in ['/dev/sdx', '/dev/sdy', '/dev/sdz']])\n")' returned non-zero exit status 1.
+```
+This can happen if the data or metadata device paths are wrong in conf-store. Hare fetches device information from conf-store, which is validated during configuration generation during `hctl bootstrap`. Thus if the device path does not exists hare `init` may fail. Kindly make sure that the device paths in conf-store are correct.
+
+3. Wrong network interfaces
+```
+[root@ssc-vm-1623:cortx-hare-1] hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
+2021-02-03 11:58:13: Generating cluster configuration...Traceback (most recent call last):
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 1757, in <module>
+    main()
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 133, in main
+    validate_cluster_desc(cluster_desc)
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 235, in validate_cluster_desc
+    validate_nodes_desc(desc['nodes'])
+  File "/opt/seagate/cortx/hare/bin/../bin/cfgen", line 262, in validate_nodes_desc
+    Make sure the value of data_iface in the CDF is correct."""
+AssertionError: ssc-vm-1623.colo.seagate.com: 'eth3' interface has no IP address
+Make sure the value of data_iface in the CDF is correct.
+```
+Make sure the public data network interfaces mentioned in conf-store are correct. Hare validates the same while generating configuration and generate the above error in case of invalid network interfaces.
+
+4. Wrong motr configuration
+```
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com systemd[1]: Starting Motr mkfs helper for 0x7200000000000001:0xc service...                                                                       
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: ios seg size is set to LVM size:$MOTR_M0D_IOS_BESEG_SIZE                                                                        
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: /sys/kernel/mm/transparent_hugepage/defrag: always madvise [never]                                                              
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: MOTR_M0D_EP: 192.168.83.155@tcp:12345:2:2                                                                                       
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: MOTR_PROCESS_FID: 0x7200000000000001:0xc                                                                                        
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: MOTR_HA_EP: 192.168.83.155@tcp:12345:1:1                                                                                        
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: vm.max_map_count = 30000000                                                                                                     
+Feb 03 07:05:32 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: + exec /usr/sbin/m0mkfs -e lnet:192.168.83.155@tcp:12345:2:2 -A linuxstob:/var/log/seagate/motr/addb/m0d-0x7200000000000001:0xc/
+Feb 03 07:05:39 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: motr[23590]:  c800   WARN  [stob/ioq.c:443:ioq_io_error]  IO error: stob_id={<100000000000000:bef11f>,<100000000000000:2a>} conf
+Feb 03 07:05:39 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: motr[23590]:  c5d0  FATAL  [lib/assert.c:50:m0_panic]  panic: sio->si_rc == 0 at be_io_cb() (be/io.c:575)  [git: sage-base-1.0-1
+Feb 03 07:05:39 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: Motr panic: sio->si_rc == 0 at be_io_cb() be/io.c:575 (errno: 0) (last failed: none) [git: sage-base-1.0-190-ga936745] pid: 2359
+Feb 03 07:05:39 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: Motr panic reason: stob I/O operation failed: bio = 0x7ffca55b2d30, sio = 0x2a83e50, sio->si_rc = -28                           
+....                                  
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: /usr/libexec/cortx-motr/motr-mkfs: line 40: 23590 Aborted                 (core dumped) $motr_exec_dir/motr-server $service m0mk
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: propagating error to parent shell                                                                                               
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com motr-mkfs[23588]: got sub-shell error, terminating..                                                                                              
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: motr-mkfs@0x7200000000000001:0xc.service: main process exited, code=exited, status=42/n/a                                             
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: Failed to start Motr mkfs helper for 0x7200000000000001:0xc service.                                                                  
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: Unit motr-mkfs@0x7200000000000001:0xc.service entered failed state.                                                                   
+Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: motr-mkfs@0x7200000000000001:0xc.service failed.
+```
+Above issue can be seen during `hare_setup --init` if `/etc/sysconfig/motr` configuration does not match the actual setup. In above case `MOTR_M0D_IOS_BESEG_SIZE=5497558138880` value is too large for a VM setup and for a given meta data device.
+
 ### References:
 [Mini provisioner specifications](https://seagatetechnology.sharepoint.com/:w:/r/sites/gteamdrv1/tdrive1224/_layouts/15/Doc.aspx?sourcedoc=%7B41048EAD-3E48-4163-B9CC-69A04FE7E67B%7D&file=Mini-Provisioner%20Specifications.docx&wdOrigin=OFFICECOM-WEB.MAIN.REC&ct=1612294722818&action=default&mobileredirect=true)
 
