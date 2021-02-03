@@ -157,7 +157,7 @@ Created /tmp/hare/hare_ssc-vm-1623.tar.gz
 Runs `hctl reportbug` command to generate hare support bundle.
 
 ### Trouble shooting
-1. Any hare_setup subcommand executed generates `provisioner not found` error
+1. Any hare_setup command generates `No such file or directory: 'provisioner'` error
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup --post_install
 Failed to fetch data from provisioner ([Errno 2] No such file or directory: 'provisioner': 'provisioner')
