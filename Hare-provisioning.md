@@ -55,10 +55,11 @@ Generates hare and motr [cluster description file](https://github.com/Seagate/co
 Conf-store keys:
 ```
 cluster>server_nodes
-cluster>{nodename}>network>data>public_interfaces
+cluster>{nodename}>network>data>private_interfaces
 cluster>{name}>hostname
 cluster>{name}>storage>data_devices
-cluster>{name}>storage>metadata_devices
+cluster>{name}>s3_instances
+cluster>{name}>network>data>interface_type
 ```
 
 Sample Conf-store json:
