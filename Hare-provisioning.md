@@ -61,6 +61,10 @@ cluster>{name}>storage>data_devices
 cluster>{name}>storage>metadata_devices
 ```
 
+Sample Conf-store json:
+
+Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/exampleV1.json)
+
 #### Init
 ```
 [root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup --init
