@@ -2,7 +2,7 @@
 #### [cortx-py-utils](https://github.com/Seagate/cortx-utils/tree/main/py-utils#cortx-python-utilities)
 #### [cortx-motr](https://github.com/Seagate/cortx-motr/blob/main/doc/Quick-Start-Guide.rst#quick-start-guide)
 #### [Consul](https://github.com/Seagate/cortx-hare#building-from-source)
-#### [S3server (optional)](https://github.com/Seagate/cortx-s3server/blob/main/docs/CORTX-S3%20Server%20Quick%20Start%20Guide.md#cortx-s3-server-quick-start-guide)
+#### [S3server (optional)](https://github.com/Seagate/cortx-s3server/wiki/S3server-provisioning-on-single-node-VM-cluster:-Manual)
 #### [cortx-prvsnr (optional)](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/Cortx-ProvisionerQuickstartGuide.md#15-virtual-machines)
 #### [Hare](https://github.com/Seagate/cortx-hare#installation)
 
