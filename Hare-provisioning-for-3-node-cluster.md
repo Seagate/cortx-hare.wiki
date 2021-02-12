@@ -29,43 +29,81 @@ There are couple of points to be noted w.r.t 3 node cluster
 
 ## Init
 [root@ssc-vm-c-1822 ~]# /opt/seagate/cortx/hare/bin/hare_setup --init
-Cluster is not running
-2021-02-12 06:13:24: Generating cluster configuration... OK
-2021-02-12 06:13:27: Starting Consul server on this node........... OK
-2021-02-12 06:13:35: Importing configuration into the KV store... OK
-2021-02-12 06:13:36: Starting Consul on other nodes.... OK
-2021-02-12 06:13:37: Updating Consul configuraton from the KV store... OK
-2021-02-12 06:13:38: Waiting for the RC Leader to get elected.......... OK
-2021-02-12 06:13:46: Starting Motr (phase1, mkfs)... OK
-2021-02-12 06:13:54: Starting Motr (phase1, m0d)... OK
-2021-02-12 06:14:07: Starting Motr (phase2, mkfs)... OK
-2021-02-12 06:14:15: Starting Motr (phase2, m0d)... OK
-2021-02-12 06:14:28: Checking health of services... OK
-Stopping m0d@0x7200000000000001:0xc (ios) at ssc-vm-c-1822.colo.seagate.co                                                                                           m...
-Stopping m0d@0x7200000000000001:0x46 (ios) at ssc-vm-c-1902.colo.seagate.c                                                                                           om...
-Stopping m0d@0x7200000000000001:0x29 (ios) at ssc-vm-c-1903.colo.seagate.c                                                                                           om...
-Stopped m0d@0x7200000000000001:0xc (ios) at ssc-vm-c-1822.colo.seagate.com
-Stopped m0d@0x7200000000000001:0x46 (ios) at ssc-vm-c-1902.colo.seagate.co                                                                                           m
-Stopped m0d@0x7200000000000001:0x29 (ios) at ssc-vm-c-1903.colo.seagate.co                                                                                           m
-Stopping m0d@0x7200000000000001:0x9 (confd) at ssc-vm-c-1822.colo.seagate.                                                                                           com...
-Stopping m0d@0x7200000000000001:0x43 (confd) at ssc-vm-c-1902.colo.seagate                                                                                           .com...
-Stopping m0d@0x7200000000000001:0x26 (confd) at ssc-vm-c-1903.colo.seagate                                                                                           .com...
-Stopped m0d@0x7200000000000001:0x43 (confd) at ssc-vm-c-1902.colo.seagate.                                                                                           com
-Stopped m0d@0x7200000000000001:0x26 (confd) at ssc-vm-c-1903.colo.seagate.                                                                                           com
-Stopped m0d@0x7200000000000001:0x9 (confd) at ssc-vm-c-1822.colo.seagate.c                                                                                           om
-Stopping hare-hax at ssc-vm-c-1822.colo.seagate.com...
-Stopping hare-hax at ssc-vm-c-1902.colo.seagate.com...
-Stopping hare-hax at ssc-vm-c-1903.colo.seagate.com...
-Stopped hare-hax at ssc-vm-c-1822.colo.seagate.com
-Stopped hare-hax at ssc-vm-c-1902.colo.seagate.com
-Stopped hare-hax at ssc-vm-c-1903.colo.seagate.com
-Stopping hare-consul-agent at ssc-vm-c-1822.colo.seagate.com...
-Stopping hare-consul-agent at ssc-vm-c-1902.colo.seagate.com...
-Stopping hare-consul-agent at ssc-vm-c-1903.colo.seagate.com...
-Stopped hare-consul-agent at ssc-vm-c-1822.colo.seagate.com
-Stopped hare-consul-agent at ssc-vm-c-1902.colo.seagate.com
-Stopped hare-consul-agent at ssc-vm-c-1903.colo.seagate.com
-Shutting down RC Leader at ssc-vm-c-1822.colo.seagate.com...
-**ERROR**
+
 Cluster is not running
 
+2021-02-12 06:13:24: Generating cluster configuration... OK
+
+2021-02-12 06:13:27: Starting Consul server on this node........... OK
+
+2021-02-12 06:13:35: Importing configuration into the KV store... OK
+
+2021-02-12 06:13:36: Starting Consul on other nodes.... OK
+
+2021-02-12 06:13:37: Updating Consul configuraton from the KV store... OK
+
+2021-02-12 06:13:38: Waiting for the RC Leader to get elected.......... OK
+
+2021-02-12 06:13:46: Starting Motr (phase1, mkfs)... OK
+
+2021-02-12 06:13:54: Starting Motr (phase1, m0d)... OK
+
+2021-02-12 06:14:07: Starting Motr (phase2, mkfs)... OK
+
+2021-02-12 06:14:15: Starting Motr (phase2, m0d)... OK
+
+2021-02-12 06:14:28: Checking health of services... OK
+
+Stopping m0d@0x7200000000000001:0xc (ios) at ssc-vm-c-1822.colo.seagate.com...
+
+Stopping m0d@0x7200000000000001:0x46 (ios) at ssc-vm-c-1902.colo.seagate.com...
+
+Stopping m0d@0x7200000000000001:0x29 (ios) at ssc-vm-c-1903.colo.seagate.com...
+
+Stopped m0d@0x7200000000000001:0xc (ios) at ssc-vm-c-1822.colo.seagate.com
+
+Stopped m0d@0x7200000000000001:0x46 (ios) at ssc-vm-c-1902.colo.seagate.com
+
+Stopped m0d@0x7200000000000001:0x29 (ios) at ssc-vm-c-1903.colo.seagate.com
+
+Stopping m0d@0x7200000000000001:0x9 (confd) at ssc-vm-c-1822.colo.seagate.com...
+
+Stopping m0d@0x7200000000000001:0x43 (confd) at ssc-vm-c-1902.colo.seagate.com...
+
+Stopping m0d@0x7200000000000001:0x26 (confd) at ssc-vm-c-1903.colo.seagate.com...
+
+Stopped m0d@0x7200000000000001:0x43 (confd) at ssc-vm-c-1902.colo.seagate.com
+
+Stopped m0d@0x7200000000000001:0x26 (confd) at ssc-vm-c-1903.colo.seagate.com
+
+Stopped m0d@0x7200000000000001:0x9 (confd) at ssc-vm-c-1822.colo.seagate.com
+
+Stopping hare-hax at ssc-vm-c-1822.colo.seagate.com...
+
+Stopping hare-hax at ssc-vm-c-1902.colo.seagate.com...
+
+Stopping hare-hax at ssc-vm-c-1903.colo.seagate.com...
+
+Stopped hare-hax at ssc-vm-c-1822.colo.seagate.com
+
+Stopped hare-hax at ssc-vm-c-1902.colo.seagate.com
+
+Stopped hare-hax at ssc-vm-c-1903.colo.seagate.com
+
+Stopping hare-consul-agent at ssc-vm-c-1822.colo.seagate.com...
+
+Stopping hare-consul-agent at ssc-vm-c-1902.colo.seagate.com...
+
+Stopping hare-consul-agent at ssc-vm-c-1903.colo.seagate.com...
+
+Stopped hare-consul-agent at ssc-vm-c-1822.colo.seagate.com
+
+Stopped hare-consul-agent at ssc-vm-c-1902.colo.seagate.com
+
+Stopped hare-consul-agent at ssc-vm-c-1903.colo.seagate.com
+
+Shutting down RC Leader at ssc-vm-c-1822.colo.seagate.com...
+
+**ERROR**
+
+Cluster is not running
