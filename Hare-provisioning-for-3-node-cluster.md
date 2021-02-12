@@ -1,4 +1,4 @@
-Provisioning for 3 node cluster is similar to that of single node cluster mentioned [here](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning)
+Provisioning for 3 node cluster is similar to that of single node cluster mentioned [here](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning).
 Below are the details of additional things needs to be done for provisioning of 3 node cluster 
 
 # Pre requisites
