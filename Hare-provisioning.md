@@ -135,6 +135,7 @@ Runs hare sanity tests to validate the cluster configuration.
 To be implemented
 
 #### Reset
+To be implemented
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --reset
 ```
@@ -142,6 +143,7 @@ To be implemented
 * Deletes existing hare log files.
 
 #### Cleanup
+To be implemented
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --cleanup
 ```
