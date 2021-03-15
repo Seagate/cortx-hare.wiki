@@ -10,23 +10,24 @@
 ### Setup utility
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --help
-usage: hare_setup [-h] [--report-unavailable-features] [--post_install]
-                  [--init] [--test] [--support_bundle] [--reset]
-                  [--filename FILENAME] [--config CONFIG_URL]
+usage: hare_setup [-h]
+                  {post_install,config,init,test,support_bundle,reset,cleanup}
+                  ...
 
 Configure hare settings
 
+positional arguments:
+  {post_install,config,init,test,support_bundle,reset,cleanup}
+    post_install        Perform post installation checks
+    config              Configure Hare
+    init                Perform component initialization
+    test                Testing cluster status
+    support_bundle      Generating support bundle
+    reset               Reset/cleanup step
+    cleanup             Reset/cleanup step
+
 optional arguments:
   -h, --help            show this help message and exit
-  --report-unavailable-features
-                        Report unsupported features according to setup type
-  --post_install        Perform post installation checks
-  --init                Perform component initialization
-  --test                Testing cluster status
-  --support_bundle      Testing cluster status
-  --reset, --cleanup    Reset/cleanup step
-  --filename FILENAME   Full path to the CDF file to generate at this stage.
-  --config CONFIG_URL   Configure Hare
 ```
 Hare setup utility (hare_setup) comprises of sub commands (as below) that help to provision cortx-hare and configure cortx-motr such that the corresponding hare and motr services are ready to start. This utility can be used to provision cortx-hare in virtual as well as physical cluster environments.
 Few points to note,
@@ -40,35 +41,40 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 
 #### Post-install
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --post_install
+/opt/seagate/cortx/hare/bin/hare_setup post_install --config 'json:///tmp/exampleV2.json'
 ```
 * Validates if mandatory [pre requisites](https://github.com/Seagate/cortx-hare/wiki/%5BWIP%5DHare-provisioning#pre-requisites) are met.
 * Reports any unavailable features for a given setup. This requires [cortx-prvsnr](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/Cortx-ProvisionerQuickstartGuide.md#15-virtual-machines) to be installed as this sub command uses provisioner cli to fetch the setup (virtual or physical) information.
 * Installs Hare logrotate configuration files.
+* `--config` parameter is effectively ignored but left because of an explicit requirement of Mini Provisioner.
 
 #### Config
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --config 'json:///tmp/exampleV2.json' --filename '/var/lib/hare/cluster.yaml'
+/opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
 ```
-Generates hare and motr [cluster description file](https://github.com/Seagate/cortx-hare/blob/main/rfc/3/README.md#cluster-description-file-cdf) using [conf-store](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store).
+Generates hare and motr [cluster description file](https://github.com/Seagate/cortx-hare/blob/main/rfc/3/README.md#cluster-description-file-cdf) using [ConfStore](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store).
 
-Conf-store keys:
+* `--config` is the URL for ConfStore file.
+* --file Where the Cluster Description File (CDF) must be written to as a result of this operation.
+
+ConfStore keys:
 ```
 cluster>server_nodes
+cluster>{nodename}>hostname
+cluster>{nodename}>network>data>interface_type
 cluster>{nodename}>network>data>private_interfaces
-cluster>{name}>hostname
-cluster>{name}>storage>data_devices
-cluster>{name}>s3_instances
-cluster>{name}>network>data>interface_type
+cluster>{nodename}>s3_instances
+cluster>{nodename}>storage>data_devices
+cluster>{nodename}>storage>metadata_devices
 ```
 
-Sample Conf-store json:
+Sample ConfStore json:
 
 Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/exampleV1.json)
 
 #### Init
 ```
-[root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup --init
+[root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
 Cluster is not running
 2021-02-02 13:14:34: Generating cluster configuration... OK
 2021-02-02 13:14:35: Starting Consul server on this node........ OK
@@ -127,7 +133,7 @@ Only one node in a cluster can execute the init section at any given instance be
 
 #### Test
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --test
+/opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///tmp/exampleV2.json'
 ```
 Runs hare sanity tests to validate the cluster configuration.
 
@@ -137,7 +143,7 @@ To be implemented
 #### Reset
 To be implemented
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --reset
+/opt/seagate/cortx/hare/bin/hare_setup reset --config 'json:///tmp/exampleV2.json'
 ```
 * Resets hare and motr configuration.
 * Deletes existing hare log files.
@@ -145,7 +151,7 @@ To be implemented
 #### Cleanup
 To be implemented
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --cleanup
+/opt/seagate/cortx/hare/bin/hare_setup cleanup --config 'json:///tmp/exampleV2.json'
 ```
 * Deletes test data and unwanted log files.
 
@@ -157,7 +163,7 @@ To be implemented
 
 #### Support Bundle
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --support_bundle
+/opt/seagate/cortx/hare/bin/hare_setup support_bundle --config 'json:///tmp/exampleV2.json'
 Cluster is not running
 Created /tmp/hare/hare_ssc-vm-1623.tar.gz
 ```
@@ -166,7 +172,7 @@ Runs `hctl reportbug` command to generate hare support bundle.
 ### Trouble shooting
 1. Any hare_setup command generates `No such file or directory: 'provisioner'` error
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup --post_install
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup post_install --config 'json:///tmp/exampleV2.json'
 Failed to fetch data from provisioner ([Errno 2] No such file or directory: 'provisioner': 'provisioner')
 ```
 Presently by default hare_setup tries to configure hare logrotate which invokes `provisioner` api. Thus if provisioner cli is not installed, hare_setup throws this error. But this does not mean that the corresponding hare_setup command failed. So either cortx-prvsnr cli needs to be installed or the error can be ignored by the user.
@@ -239,7 +245,7 @@ Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: Failed to start Motr mk
 Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: Unit motr-mkfs@0x7200000000000001:0xc.service entered failed state.                                                                   
 Feb 03 07:05:42 ssc-vm-2302.colo.seagate.com systemd[1]: motr-mkfs@0x7200000000000001:0xc.service failed.
 ```
-Above issue can be seen during `hare_setup --init` if `/etc/sysconfig/motr` configuration does not match the actual setup. In above case `MOTR_M0D_IOS_BESEG_SIZE=5497558138880` value is too large for a VM setup and for a given meta data device.
+Above issue can be seen during `hare_setup init` if `/etc/sysconfig/motr` configuration does not match the actual setup. In above case `MOTR_M0D_IOS_BESEG_SIZE=5497558138880` value is too large for a VM setup and for a given meta data device.
 
 ### References:
 [Mini provisioner specifications](https://seagatetechnology.sharepoint.com/:w:/r/sites/gteamdrv1/tdrive1224/_layouts/15/Doc.aspx?sourcedoc=%7B41048EAD-3E48-4163-B9CC-69A04FE7E67B%7D&file=Mini-Provisioner%20Specifications.docx&wdOrigin=OFFICECOM-WEB.MAIN.REC&ct=1612294722818&action=default&mobileredirect=true)

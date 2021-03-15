@@ -30,7 +30,7 @@ There are couple of points to be noted w.r.t 3 node cluster
 * 'json:///tmp/exampleV2.json' file used in config section needs to be modified for 3 node setup. Sample for this file can be found [here](https://jts.seagate.com/secure/attachment/445231/example_configV1_3node.json)
 
 ## Init
-[root@ssc-vm-c-1822 ~]# /opt/seagate/cortx/hare/bin/hare_setup --init
+[root@ssc-vm-c-1822 ~]# /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
 
 Cluster is not running
 
