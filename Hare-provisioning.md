@@ -59,18 +59,27 @@ Generates hare and motr [cluster description file](https://github.com/Seagate/co
 
 ConfStore keys:
 ```
-cluster>server_nodes
-cluster>{nodename}>hostname
-cluster>{nodename}>network>data>interface_type
-cluster>{nodename}>network>data>private_interfaces
-cluster>{nodename}>s3_instances
-cluster>{nodename}>storage>data_devices
-cluster>{nodename}>storage>metadata_devices
+cluster>CLUSTER_ID>site>storage_set_count
+cluster>CLUSTER_ID>storage_set[0]>data
+cluster>CLUSTER_ID>storage_set[0]>parity
+cluster>CLUSTER_ID>storage_set[0]>spare
+cluster>CLUSTER_ID>storage_set[0]>name
+cluster>CLUSTER_ID>storage_set[0]>server_nodes
+cluster>CLUSTER_ID>storage_set>server_node_count
+cluster>cluster_id
+server_node
+server_node>MACH_ID>cluster_id
+server_node>MACH_ID>storage>cvg[0]>data_devices
+server_node>MACH_ID>storage>cvg[0]>metadata_devices
+server_node>MACH_ID>hostname
+server_node>MACH_ID>network>data>interface_type
+server_node>MACH_ID>network>data>private_interfaces
+server_node>MACH_ID>s3_instances
 ```
 
 Sample ConfStore json:
 
-Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/exampleV1.json)
+Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/samples/sample_provisioner_cluster.json)
 
 #### Init
 ```
