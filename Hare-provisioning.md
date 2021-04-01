@@ -9,7 +9,7 @@
 
 ### Setup utility
 ```
-/opt/seagate/cortx/hare/bin/hare_setup --help
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup --help
 usage: hare_setup [-h]
                   {post_install,config,init,test,support_bundle,reset,cleanup,prepare}
                   ...
