@@ -234,7 +234,7 @@ Cluster is not running
 [root@ssc-vm-1624 ~]#
 ```
 ## Test
-### Test run on first node of the cluster
+### On first node of the cluster
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 Cluster is not running
@@ -283,7 +283,7 @@ Stopped hare-consul-agent at ssc-vm-1623.colo.seagate.com
 Shutting down RC Leader at ssc-vm-1623.colo.seagate.com...
 Cluster is not running
 ```
-### Test run on peer subsequent node of the cluster
+### On subsequent node of the cluster
 ```
 [root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 [root@ssc-vm-1624 ~]#
