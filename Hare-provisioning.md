@@ -11,13 +11,13 @@
 ```
 /opt/seagate/cortx/hare/bin/hare_setup --help
 usage: hare_setup [-h]
-                  {post_install,config,init,test,support_bundle,reset,cleanup}
+                  {post_install,config,init,test,support_bundle,reset,cleanup,prepare}
                   ...
 
 Configure hare settings
 
 positional arguments:
-  {post_install,config,init,test,support_bundle,reset,cleanup}
+  {post_install,config,init,test,support_bundle,reset,cleanup,prepare}
     post_install        Perform post installation checks
     config              Configure Hare
     init                Perform component initialization
@@ -25,6 +25,7 @@ positional arguments:
     support_bundle      Generating support bundle
     reset               Reset/cleanup step
     cleanup             Reset/cleanup step
+    prepare             Prepare step
 
 optional arguments:
   -h, --help            show this help message and exit
