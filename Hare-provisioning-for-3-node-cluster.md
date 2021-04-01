@@ -41,7 +41,7 @@ Respective conf-store templates can be populated with the appropriate values and
 
 ## Config
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node' --file /root/config_cluster.cdf
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 [root@ssc-vm-1623:root]
 ```
 ### Generated CDF
@@ -179,7 +179,115 @@ nodes:
 ```
 
 ## Init
-
+### On first node of the cluster
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+Cluster is not running
+2021-04-01 15:05:09: Generating cluster configuration... OK
+2021-04-01 15:05:12: Starting Consul server on this node.................................. OK
+2021-04-01 15:05:46: Importing configuration into the KV store... OK
+2021-04-01 15:05:46: Starting Consul on other nodes.... OK
+2021-04-01 15:05:47: Updating Consul configuraton from the KV store... OK
+2021-04-01 15:05:49: Waiting for the RC Leader to get elected.... OK
+2021-04-01 15:05:50: Starting Motr (phase1, mkfs)... OK
+2021-04-01 15:05:58: Starting Motr (phase1, m0d)... OK
+2021-04-01 15:06:10: Starting Motr (phase2, mkfs)... OK
+2021-04-01 15:06:16: Starting Motr (phase2, m0d)... OK
+2021-04-01 15:06:31: Starting S3 servers (phase3)... OK
+2021-04-01 15:06:32: Checking health of services... OK
+Stopping s3server@0x7200000000000001:0x25 at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x53 at ssc-vm-1624.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x81 at ssc-vm-1625.colo.seagate.com...
+Stopped s3server@0x7200000000000001:0x25 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x53 at ssc-vm-1624.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x81 at ssc-vm-1625.colo.seagate.com
+Stopping m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x3a (ios) at ssc-vm-1624.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x68 (ios) at ssc-vm-1625.colo.seagate.com...
+Stopped m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x3a (ios) at ssc-vm-1624.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x68 (ios) at ssc-vm-1625.colo.seagate.com
+Stopping m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x37 (confd) at ssc-vm-1624.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x65 (confd) at ssc-vm-1625.colo.seagate.com...
+Stopped m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x65 (confd) at ssc-vm-1625.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x37 (confd) at ssc-vm-1624.colo.seagate.com
+Stopping hare-hax at ssc-vm-1623.colo.seagate.com...
+Stopping hare-hax at ssc-vm-1624.colo.seagate.com...
+Stopping hare-hax at ssc-vm-1625.colo.seagate.com...
+Stopped hare-hax at ssc-vm-1624.colo.seagate.com
+Stopped hare-hax at ssc-vm-1623.colo.seagate.com
+Stopped hare-hax at ssc-vm-1625.colo.seagate.com
+Stopping hare-consul-agent at ssc-vm-1624.colo.seagate.com...
+Stopping hare-consul-agent at ssc-vm-1625.colo.seagate.com...
+Stopped hare-consul-agent at ssc-vm-1625.colo.seagate.com
+Stopped hare-consul-agent at ssc-vm-1624.colo.seagate.com
+Stopping hare-consul-agent at ssc-vm-1623.colo.seagate.com...
+Stopped hare-consul-agent at ssc-vm-1623.colo.seagate.com
+Shutting down RC Leader at ssc-vm-1623.colo.seagate.com...
+Cluster is not running
+```
+### On subsequent node of the cluster, expected to be a no operation
+```
+[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node' --file /root/config_cluster.cdf
+[root@ssc-vm-1624 ~]#
+```
+## Test
+### Test run on first node of the cluster
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+Cluster is not running
+2021-04-01 15:34:15: Generating cluster configuration... OK
+2021-04-01 15:34:17: Starting Consul server on this node............................. OK
+2021-04-01 15:34:45: Importing configuration into the KV store... OK
+2021-04-01 15:34:46: Starting Consul on other nodes.... OK
+2021-04-01 15:34:47: Updating Consul configuraton from the KV store... OK
+2021-04-01 15:34:49: Waiting for the RC Leader to get elected... OK
+2021-04-01 15:34:49: Starting Motr (phase1, mkfs)... OK
+2021-04-01 15:35:01: Starting Motr (phase1, m0d)... OK
+2021-04-01 15:35:13: Starting Motr (phase2, mkfs)... OK
+2021-04-01 15:35:20: Starting Motr (phase2, m0d)... OK
+2021-04-01 15:35:35: Starting S3 servers (phase3)... OK
+2021-04-01 15:35:36: Checking health of services... OK
+Stopping s3server@0x7200000000000001:0x25 at ssc-vm-1623.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x53 at ssc-vm-1624.colo.seagate.com...
+Stopping s3server@0x7200000000000001:0x81 at ssc-vm-1625.colo.seagate.com...
+Stopped s3server@0x7200000000000001:0x25 at ssc-vm-1623.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x53 at ssc-vm-1624.colo.seagate.com
+Stopped s3server@0x7200000000000001:0x81 at ssc-vm-1625.colo.seagate.com
+Stopping m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x3a (ios) at ssc-vm-1624.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x68 (ios) at ssc-vm-1625.colo.seagate.com...
+Stopped m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x3a (ios) at ssc-vm-1624.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x68 (ios) at ssc-vm-1625.colo.seagate.com
+Stopping m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x37 (confd) at ssc-vm-1624.colo.seagate.com...
+Stopping m0d@0x7200000000000001:0x65 (confd) at ssc-vm-1625.colo.seagate.com...
+Stopped m0d@0x7200000000000001:0x37 (confd) at ssc-vm-1624.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x65 (confd) at ssc-vm-1625.colo.seagate.com
+Stopped m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com
+Stopping hare-hax at ssc-vm-1623.colo.seagate.com...
+Stopping hare-hax at ssc-vm-1624.colo.seagate.com...
+Stopping hare-hax at ssc-vm-1625.colo.seagate.com...
+Stopped hare-hax at ssc-vm-1625.colo.seagate.com
+Stopped hare-hax at ssc-vm-1623.colo.seagate.com
+Stopped hare-hax at ssc-vm-1624.colo.seagate.com
+Stopping hare-consul-agent at ssc-vm-1624.colo.seagate.com...
+Stopping hare-consul-agent at ssc-vm-1625.colo.seagate.com...
+Stopped hare-consul-agent at ssc-vm-1624.colo.seagate.com
+Stopped hare-consul-agent at ssc-vm-1625.colo.seagate.com
+Stopping hare-consul-agent at ssc-vm-1623.colo.seagate.com...
+Stopped hare-consul-agent at ssc-vm-1623.colo.seagate.com
+Shutting down RC Leader at ssc-vm-1623.colo.seagate.com...
+Cluster is not running
+```
+### Test run on peer subsequent node of the cluster
+```
+[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+[root@ssc-vm-1624 ~]#
+```
 
 # References
 [Demo](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/Demo/Forms/AllItems.aspx?id=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FDemo%2FCORTXv2%2FPI%2D8%2FDemo%2DHare%5F3Node%5FProvisioning%2Emp4&parent=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FDemo%2FCORTXv2%2FPI%2D8)
