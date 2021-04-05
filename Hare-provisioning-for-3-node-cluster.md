@@ -24,6 +24,8 @@ Init and Test sections run `hctl bootstrap --mkfs` command to format motr data s
 
 * Every [phase](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml) accepts a separate conf-store configuration.
 * Every phase has its own conf-store [template](https://github.com/Seagate/cortx-hare/tree/main/provisioning/miniprov/hare_mp/templates) that lists the conf-store keys required only in a given section.
+* The respective keys in the templates for 1 and 3 nodes needs to be populated, more importantly, the cluster-id, hostnames, machine-ids, network interfaces, data and meta data devices.
+* Available sample files, e.g. [config sample file](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node.sample), can be used as a reference.
 
 Respective conf-store templates can be populated with the appropriate values and used to execute the corresponding phases as follows,
 
@@ -181,7 +183,7 @@ nodes:
 ## Init
 ### On first node of the cluster
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 Cluster is not running
 2021-04-01 15:05:09: Generating cluster configuration... OK
 2021-04-01 15:05:12: Starting Consul server on this node.................................. OK
