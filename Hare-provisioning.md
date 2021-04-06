@@ -49,6 +49,11 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 * Installs Hare logrotate configuration files.
 * `--config` parameter is effectively ignored but left because of an explicit requirement of Mini Provisioner.
 
+#### Prepare
+```
+/opt/seagate/cortx/hare/bin/hare_setup prepare --config 'json:///tmp/exampleV2.json'
+```
+
 #### Config
 ```
 /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
