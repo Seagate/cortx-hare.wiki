@@ -37,7 +37,7 @@ Few points to note,
 * Due to the nature of operations performed, some of the sub commands have a limitation that they cannot be executed in parallel on multiple nodes in a cluster.
 * Uses [conf-store](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store) module provided by cortx-py-utils.
 * Hare single node provisioning [templates](https://github.com/Seagate/cortx-hare/tree/main/provisioning/miniprov/hare_mp/templates) are available that can be used to generate required conf-store files.
-* User needs to make sure that `server_node>MACH_ID>storage>cvg[0]>data_devices` >= `cluster>CLUSTER_ID>storage_set[0]>durability>sns>data` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>parity` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>spare`.
+* User needs to make sure that total number of data devices in a pool(storage set) are >= `cluster>CLUSTER_ID>storage_set[0]>durability>sns>data` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>parity` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>spare`.
 
 
 ### Provisioning
