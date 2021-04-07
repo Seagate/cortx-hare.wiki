@@ -26,7 +26,7 @@ Init and Test sections run `hctl bootstrap --mkfs` command to format motr data s
 * Every phase has its own conf-store [template](https://github.com/Seagate/cortx-hare/tree/main/provisioning/miniprov/hare_mp/templates) that lists the conf-store keys required only in a given section.
 * The respective keys in the templates for 1 and 3 nodes needs to be populated, more importantly, the cluster-id, hostnames, machine-ids, network interfaces, data and meta data devices.
 * Available sample files, e.g. [config sample file](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node.sample), can be used as a reference.
-* User needs to make sure that `server_node>MACH_ID>storage>cvg[0]>data_devices` >= `cluster>CLUSTER_ID>storage_set[0]>durability>sns>data` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>parity` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>spare`.
+* User needs to make sure that total number of data devices in a pool (storage set) are >= `cluster>CLUSTER_ID>storage_set[0]>durability>sns>data` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>parity` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>spare`.
 
 Respective conf-store templates can be populated with the appropriate values and used to execute the corresponding phases as follows,
 
