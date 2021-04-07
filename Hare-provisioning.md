@@ -38,6 +38,7 @@ Few points to note,
 * Uses [conf-store](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store) module provided by cortx-py-utils.
 * Hare single node provisioning [templates](https://github.com/Seagate/cortx-hare/tree/main/provisioning/miniprov/hare_mp/templates) are available that can be used to generate required conf-store files.
 
+
 ### Provisioning
 A typical sequence of execution is as mentioned in hare [setup.yaml](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml).
 
@@ -67,14 +68,11 @@ Generates hare and motr [cluster description file](https://github.com/Seagate/co
 ConfStore keys:
 ```
 cluster>CLUSTER_ID>site>storage_set_count
-cluster>CLUSTER_ID>storage_set[0]>data
-cluster>CLUSTER_ID>storage_set[0]>parity
-cluster>CLUSTER_ID>storage_set[0]>spare
+cluster>CLUSTER_ID>storage_set[0]>durability>sns>data
+cluster>CLUSTER_ID>storage_set[0]>durability>sns>parity
+cluster>CLUSTER_ID>storage_set[0]>durability>sns>spare
 cluster>CLUSTER_ID>storage_set[0]>name
 cluster>CLUSTER_ID>storage_set[0]>server_nodes
-cluster>CLUSTER_ID>storage_set>server_node_count
-cluster>cluster_id
-server_node
 server_node>MACH_ID>cluster_id
 server_node>MACH_ID>storage>cvg[0]>data_devices
 server_node>MACH_ID>storage>cvg[0]>metadata_devices
@@ -89,6 +87,13 @@ Sample ConfStore json:
 Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/samples/sample_provisioner_cluster.json)
 
 #### Init
+Conf-store keys used for validation,
+```
+server_node>{machine_id}>cluster_id
+server_node>{machine_id}>hostname
+cluster>{cluster_id}>storage_set[0]>server_nodes
+```
+
 ```
 [root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
 Cluster is not running
@@ -148,6 +153,13 @@ Cluster is not running
 Only one node in a cluster can execute the init section at any given instance because hctl bootstrap is a cluster wide operation.
 
 #### Test
+
+Conf-store keys used:
+```
+server_node>{machine_id}>cluster_id
+server_node>{machine_id}>hostname
+cluster>{cluster_id}>storage_set[0]>server_nodes
+```
 ```
 /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///tmp/exampleV2.json'
 ```
