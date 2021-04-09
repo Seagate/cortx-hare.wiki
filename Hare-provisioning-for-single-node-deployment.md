@@ -58,6 +58,13 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 ```
 
 #### Config
+Prerequisites:
+* cortx-py-utils package must be installed
+* Motr must be installed
+* S3server must be installed
+* Data interfaces must be registered with lnet (part of Motr confguration)
+* lnet kernel module inserted and lnet service must be running
+
 Following keys from the [hare.config.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
@@ -109,6 +116,13 @@ Sample ConfStore json:
 Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/samples/sample_provisioner_cluster.json)
 
 #### Init
+Prerequisites:
+* cortx-py-utils package must be installed
+* Motr must be installed
+* S3server must be installed
+* Data interfaces must be registered with lnet (part of Motr confguration)
+* lnet kernel module inserted and lnet service must be running
+
 Following keys from the [hare.init.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
@@ -196,6 +210,13 @@ Cluster is not running
 Only one node in a cluster can execute the init section at any given instance because hctl bootstrap is a cluster wide operation.
 
 #### Test
+Prerequisites:
+* cortx-py-utils package must be installed
+* Motr must be installed
+* S3server must be installed
+* Data interfaces must be registered with lnet (part of Motr confguration)
+* lnet kernel module inserted and lnet service must be running
+
 Following keys from the [hare.test.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
