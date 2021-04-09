@@ -42,6 +42,14 @@ Respective conf-store templates can be populated with the appropriate values and
 ```
 
 ## Config
+Prerequisites:
+* cortx-py-utils package must be installed.
+* Motr must be installed.
+* S3server must be installed.
+* Data interfaces must be registered with lnet (part of Motr confguration).
+* lnet kernel module inserted and lnet service must be running.
+* Motr data and metadata volumes must be configured.
+
 Following keys from the [hare.config.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
@@ -204,6 +212,15 @@ nodes:
 ```
 
 ## Init
+Prerequisites:
+* cortx-py-utils package must be installed.
+* Consul must be installed.
+* Motr must be installed.
+* S3server must be installed.
+* Data interfaces must be registered with lnet (part of Motr confguration).
+* lnet kernel module inserted and lnet service must be running.
+* Motr data and metadata volumes must be configured.
+
 Following keys from the [hare.init.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
@@ -282,6 +299,15 @@ Cluster is not running
 [root@ssc-vm-1624 ~]#
 ```
 ## Test
+Prerequisites:
+* cortx-py-utils package must be installed.
+* Consul must be installed.
+* Motr must be installed.
+* S3server must be installed.
+* Data interfaces must be registered with lnet (part of Motr confguration).
+* lnet kernel module inserted and lnet service must be running.
+* Motr data and metadata volumes must be configured.
+
 Following keys from the [hare.test.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
