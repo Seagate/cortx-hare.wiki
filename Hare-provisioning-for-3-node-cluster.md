@@ -24,7 +24,6 @@ Init and Test sections run `hctl bootstrap --mkfs` command to format motr data s
 
 * Every [phase](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml) accepts a separate conf-store configuration.
 * Every phase has its own conf-store [template](https://github.com/Seagate/cortx-hare/tree/main/provisioning/miniprov/hare_mp/templates) that lists the conf-store keys required only in a given section.
-* The respective keys in the templates for 1 and 3 nodes needs to be populated, more importantly, the cluster-id, hostnames, machine-ids, network interfaces, data and meta data devices.
 * Available sample files, e.g. [config sample file](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node.sample), can be used as a reference.
 * User needs to make sure that total number of data devices in a pool (storage set) are >= `cluster>CLUSTER_ID>storage_set[0]>durability>sns>data` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>parity` + `cluster>CLUSTER_ID>storage_set[0]>durability>sns>spare`.
 
@@ -43,6 +42,29 @@ Respective conf-store templates can be populated with the appropriate values and
 ```
 
 ## Config
+Following keys from the [hare.config.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
+```
+TMPL_CLUSTER_ID
+TMPL_STORAGESET_COUNT
+TMPL_DATA_UNITS_COUNT (4)
+TMPL_PARITY_UNITS_COUNT (2)
+TMPL_SPARE_UNITS_COUNT (2)
+TMPL_STORAGESET_NAME
+TMPL_MACHINE_ID_1
+TMPL_MACHINE_ID_2
+TMPL_MACHINE_ID_3
+TMPL_HOSTNAME
+TMPL_SERVER_NODE_NAME
+TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_INTERFACE_1 (eth0)
+TMPL_DATA_PRIVATE_INTERFACE_2 (optional)
+TMPL_S3SERVER_INSTANCES_COUNT
+
+Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT)
+TMPL_DATA_DEVICE_1
+TMPL_DATA_DEVICE_2
+TMPL_METADATA_DEVICE
+```
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 [root@ssc-vm-1623:root]
@@ -182,6 +204,29 @@ nodes:
 ```
 
 ## Init
+Following keys from the [hare.init.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
+```
+TMPL_CLUSTER_ID
+TMPL_STORAGESET_COUNT
+TMPL_DATA_UNITS_COUNT (4)
+TMPL_PARITY_UNITS_COUNT (2)
+TMPL_SPARE_UNITS_COUNT (2)
+TMPL_STORAGESET_NAME
+TMPL_MACHINE_ID_1
+TMPL_MACHINE_ID_2
+TMPL_MACHINE_ID_3
+TMPL_HOSTNAME
+TMPL_SERVER_NODE_NAME
+TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_INTERFACE_1 (eth0)
+TMPL_DATA_PRIVATE_INTERFACE_2 (optional)
+TMPL_S3SERVER_INSTANCES_COUNT
+
+Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT)
+TMPL_DATA_DEVICE_1
+TMPL_DATA_DEVICE_2
+TMPL_METADATA_DEVICE
+```
 ### On first node of the cluster
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
@@ -237,6 +282,29 @@ Cluster is not running
 [root@ssc-vm-1624 ~]#
 ```
 ## Test
+Following keys from the [hare.test.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
+```
+TMPL_CLUSTER_ID
+TMPL_STORAGESET_COUNT
+TMPL_DATA_UNITS_COUNT (4)
+TMPL_PARITY_UNITS_COUNT (2)
+TMPL_SPARE_UNITS_COUNT (2)
+TMPL_STORAGESET_NAME
+TMPL_MACHINE_ID_1
+TMPL_MACHINE_ID_2
+TMPL_MACHINE_ID_3
+TMPL_HOSTNAME
+TMPL_SERVER_NODE_NAME
+TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_INTERFACE_1 (eth0)
+TMPL_DATA_PRIVATE_INTERFACE_2 (optional)
+TMPL_S3SERVER_INSTANCES_COUNT
+
+Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT)
+TMPL_DATA_DEVICE_1
+TMPL_DATA_DEVICE_2
+TMPL_METADATA_DEVICE
+```
 ### On first node of the cluster
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
