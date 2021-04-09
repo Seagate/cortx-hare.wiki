@@ -58,6 +58,27 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 ```
 
 #### Config
+Following keys from the [hare.config.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
+```
+TMPL_CLUSTER_ID
+TMPL_STORAGESET_COUNT
+TMPL_DATA_UNITS_COUNT (4)
+TMPL_PARITY_UNITS_COUNT (2)
+TMPL_SPARE_UNITS_COUNT (2)
+TMPL_STORAGESET_NAME
+TMPL_MACHINE_ID (/etc/machine-id)
+TMPL_HOSTNAME
+TMPL_SERVER_NODE_NAME
+TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_INTERFACE_1 (eth0)
+TMPL_DATA_PRIVATE_INTERFACE_2 (optional)
+TMPL_S3SERVER_INSTANCES_COUNT
+
+Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT.
+TMPL_DATA_DEVICE_1
+TMPL_DATA_DEVICE_2
+TMPL_METADATA_DEVICE
+```
 ```
 /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
 ```
@@ -88,6 +109,27 @@ Sample ConfStore json:
 Example of data read from Conf-store can be found [here](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/samples/sample_provisioner_cluster.json)
 
 #### Init
+Following keys from the [hare.init.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
+```
+TMPL_CLUSTER_ID
+TMPL_STORAGESET_COUNT
+TMPL_DATA_UNITS_COUNT (4)
+TMPL_PARITY_UNITS_COUNT (2)
+TMPL_SPARE_UNITS_COUNT (2)
+TMPL_STORAGESET_NAME
+TMPL_MACHINE_ID (/etc/machine-id)
+TMPL_HOSTNAME
+TMPL_SERVER_NODE_NAME
+TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_INTERFACE_1 (eth0)
+TMPL_DATA_PRIVATE_INTERFACE_2 (optional)
+TMPL_S3SERVER_INSTANCES_COUNT
+
+Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT.
+TMPL_DATA_DEVICE_1
+TMPL_DATA_DEVICE_2
+TMPL_METADATA_DEVICE
+```
 Conf-store keys used for validation,
 ```
 server_node>{machine_id}>cluster_id
@@ -154,7 +196,27 @@ Cluster is not running
 Only one node in a cluster can execute the init section at any given instance because hctl bootstrap is a cluster wide operation.
 
 #### Test
+Following keys from the [hare.test.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
+```
+TMPL_CLUSTER_ID
+TMPL_STORAGESET_COUNT
+TMPL_DATA_UNITS_COUNT (4)
+TMPL_PARITY_UNITS_COUNT (2)
+TMPL_SPARE_UNITS_COUNT (2)
+TMPL_STORAGESET_NAME
+TMPL_MACHINE_ID (/etc/machine-id)
+TMPL_HOSTNAME
+TMPL_SERVER_NODE_NAME
+TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_INTERFACE_1 (eth0)
+TMPL_DATA_PRIVATE_INTERFACE_2 (optional)
+TMPL_S3SERVER_INSTANCES_COUNT
 
+Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT.
+TMPL_DATA_DEVICE_1
+TMPL_DATA_DEVICE_2
+TMPL_METADATA_DEVICE
+```
 Conf-store keys used:
 ```
 server_node>{machine_id}>cluster_id
