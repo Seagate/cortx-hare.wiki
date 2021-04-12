@@ -45,7 +45,7 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 
 #### Post-install
 ```
-/opt/seagate/cortx/hare/bin/hare_setup post_install --config 'json:///tmp/exampleV2.json'
+/opt/seagate/cortx/hare/bin/hare_setup post_install --config 'json:///root/hare.post_install.conf.tmpl.1-node'
 ```
 * Validates if mandatory [pre requisites](https://github.com/Seagate/cortx-hare/wiki/%5BWIP%5DHare-provisioning#pre-requisites) are met.
 * Reports any unavailable features for a given setup. This requires [cortx-prvsnr](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/Cortx-ProvisionerQuickstartGuide.md#15-virtual-machines) to be installed as this sub command uses provisioner cli to fetch the setup (virtual or physical) information.
@@ -54,7 +54,7 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 
 #### Prepare
 ```
-/opt/seagate/cortx/hare/bin/hare_setup prepare --config 'json:///tmp/exampleV2.json'
+/opt/seagate/cortx/hare/bin/hare_setup prepare --config 'json:///root/hare.prepare.conf.tmpl.1-node'
 ```
 
 #### Config
@@ -88,7 +88,7 @@ TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
 ```
-/opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
+/opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.1-node' --file '/var/lib/hare/cluster.yaml'
 ```
 Generates hare and motr [cluster description file](https://github.com/Seagate/cortx-hare/blob/main/rfc/3/README.md#cluster-description-file-cdf) using [ConfStore](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store).
 
@@ -155,7 +155,7 @@ cluster>{cluster_id}>storage_set[0]>server_nodes
 ```
 
 ```
-[root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///tmp/exampleV2.json' --file '/var/lib/hare/cluster.yaml'
+[root@ssc-vm-1623:cortx-hare-1] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.1-node' --file '/var/lib/hare/cluster.yaml'
 Cluster is not running
 2021-02-02 13:14:34: Generating cluster configuration... OK
 2021-02-02 13:14:35: Starting Consul server on this node........ OK
@@ -250,7 +250,7 @@ server_node>{machine_id}>hostname
 cluster>{cluster_id}>storage_set[0]>server_nodes
 ```
 ```
-/opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///tmp/exampleV2.json'
+/opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.1-node'
 ```
 Runs hare sanity tests to validate the cluster configuration.
 
@@ -260,7 +260,7 @@ To be implemented
 #### Reset
 To be implemented
 ```
-/opt/seagate/cortx/hare/bin/hare_setup reset --config 'json:///tmp/exampleV2.json'
+/opt/seagate/cortx/hare/bin/hare_setup reset --config 'json:///root/hare.reset.conf.tmpl.1-node'
 ```
 * Resets hare and motr configuration.
 * Deletes existing hare log files.
@@ -268,7 +268,7 @@ To be implemented
 #### Cleanup
 To be implemented
 ```
-/opt/seagate/cortx/hare/bin/hare_setup cleanup --config 'json:///tmp/exampleV2.json'
+/opt/seagate/cortx/hare/bin/hare_setup cleanup --config 'json:///root/hare.cleanup.conf.tmpl.1-node'
 ```
 * Deletes test data and unwanted log files.
 
