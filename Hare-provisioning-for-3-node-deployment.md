@@ -196,14 +196,15 @@ TMPL_METADATA_DEVICE
 }
 
 ```
-### Now run following command for config phase, it will generate a CDF file with "config_cluster.cdf" name
+### Generate Cluster Description File (CDF) file as follows
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
 [root@ssc-vm-1623:root]
 ```
 ### Generated CDF
+Note that, the CDF is generated as /var/lib/hare/cluster.yaml in this case.
 ```
-[root@ssc-vm-1623:root] cat /root/config_cluster.cdf
+[root@ssc-vm-1623:root] cat /var/lib/hare/cluster.yaml
 pools:
 - allowed_failures: null
   name: storage1
@@ -371,7 +372,7 @@ TMPL_METADATA_DEVICE
 ```
 ### Run init on the first node of the cluster
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
 Cluster is not running
 2021-04-01 15:05:09: Generating cluster configuration... OK
 2021-04-01 15:05:12: Starting Consul server on this node.................................. OK
@@ -420,7 +421,7 @@ Cluster is not running
 ```
 ### On subsequent node of the cluster, expected to be a no operation
 ```
-[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node' --file /root/config_cluster.cdf
+[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node' --file /var/lib/hare/cluster.yaml
 [root@ssc-vm-1624 ~]#
 ```
 ## Test
@@ -460,7 +461,7 @@ TMPL_METADATA_DEVICE
 ```
 ### Run test on the first node of the cluster
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
 Cluster is not running
 2021-04-01 15:34:15: Generating cluster configuration... OK
 2021-04-01 15:34:17: Starting Consul server on this node............................. OK
@@ -509,7 +510,7 @@ Cluster is not running
 ```
 ### On subsequent node of the cluster there is no operation expected
 ```
-[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
+[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
 [root@ssc-vm-1624 ~]#
 ```
 
