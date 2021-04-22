@@ -1,12 +1,14 @@
-Provisioning for 3 node cluster is similar to that of single node cluster mentioned [here](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning).
+Provisioning for 3 node cluster is similar to that of single node deployment mentioned [here](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning-for-single-node-deployment).
+
 Below are the details of additional things needs to be done for provisioning of 3 node cluster 
 
-# Pre requisites
-Pre requisites are similar to that of single node cluster. Refer [this](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning#pre-requisites)
+# Pre-requisites
+Pre-requisites are similar to that of single node deployment. Refer [this](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning-for-single-node-deployment#pre-requisites)
 
-## Passwordless authentication
-In addition to steps mentioned in above link we need to have password less configuration between all three nodes
-For setting password less authentication follow below steps on all 3 nodes,
+## Passwordless authentication 
+NOTE: These steps need to run on all 3 Nodes.
+
+In addition to steps mentioned in above link we need to have password less configuration between all three nodes.
 * cd /root
 * ssh-keygen -o -t rsa -b 4096
 * press enter 3 times and key will be generated in /root/.ssh folder
@@ -16,10 +18,11 @@ For setting password less authentication follow below steps on all 3 nodes,
 > `StrictHostKeyChecking no`
 * once this is successful then you should be able to access all nodes from each other using command ssh root@<hostname> without any password
 
-# [Setup utility](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning#setup-utility)
+# [Setup utility](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning-for-single-node-deployment#setup-utility)
 
 # Provisioning
-Most of the functionality remains the same as [single node provisioning](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning#provisioning).
+Most of the functionality remains the same as [single node provisioning](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning-for-single-node-deployment).
+
 Init and Test sections run `hctl bootstrap --mkfs` command to format motr data storage devices. Thus it is important that they are executed only on one of the nodes in the cluster. Hare takes care of the same implicitly. Init and test sections automatically execute on only the first node of the cluster and is a no-operation method on other nodes. This is presently done by checking if the node being provisioned is a first node in the cluster or not.
 
 * Every [phase](https://github.com/Seagate/cortx-hare/blob/main/provisioning/setup.yaml) accepts a separate conf-store configuration.
@@ -46,11 +49,12 @@ Prerequisites:
 * cortx-py-utils package must be installed.
 * Motr must be installed.
 * S3server must be installed.
-* Data interfaces must be registered with lnet (part of Motr confguration).
+* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured.
-
-Following keys from the [hare.config.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
+* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Copy the template file [hare.config.conf.tmpl.3-node](https://github.com/Seagate/cortxhare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node) in /root/. and populate 
+  following keys appropriately for nodes in a storage set.
+* Copy this populated hare.config.conf.tmpl.3-node file on all 3 nodes in the cluster in root directory.
 ```
 TMPL_CLUSTER_ID
 TMPL_STORAGESET_COUNT
@@ -73,6 +77,126 @@ TMPL_DATA_DEVICE_1
 TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
+### Example file
+```
+{
+  "cluster": {
+    "my-cluster": {
+      "site": {
+        "storage_set_count": "1"
+      },
+      "storage_set": [
+        {
+          "durability": {
+            "sns": {
+              "data": "1",
+              "parity": "0",
+              "spare": "0"
+            }
+          },
+          "name": "storage1",
+          "server_nodes": [
+            "7650c0e8d27ffb4f44b8ac3c26f29a45",
+            "7650c0e8d27ffb4f44b8ac3c26f29a46",
+            "7650c0e8d27ffb4f44b8ac3c26f29a47"
+          ]
+        }
+      ]
+    }
+  },
+  "server_node": {
+    "7650c0e8d27ffb4f44b8ac3c26f29a45": {
+      "cluster_id": "my-cluster",
+      "hostname": "ssc-vm-3351.colo.seagate.com",
+      "name": "srvnode-1",
+      "network": {
+        "data": {
+          "interface_type": "tcp",
+          "private_interfaces": [
+            "eth1",
+            "eno2"
+          ]
+        }
+      },
+      "s3_instances": "1",
+      "storage": {
+        "cvg": [
+          {
+            "data_devices": [
+              "/dev/loop0"
+            ],
+            "metadata_devices": [
+              "/dev/loop6",
+              "/dev/loop7",
+              "/dev/loop8"
+            ]
+          }
+        ]
+      }
+    },
+    "7650c0e8d27ffb4f44b8ac3c26f29a46": {
+      "cluster_id": "my-cluster",
+      "hostname": "ssc-vm-3352.colo.seagate.com",
+      "name": "srvnode-2",
+      "network": {
+        "data": {
+          "interface_type": "tcp",
+          "private_interfaces": [
+            "eth1",
+            "eno2"
+          ]
+        }
+      },
+      "s3_instances": "1",
+      "storage": {
+        "cvg": [
+          {
+            "data_devices": [
+              "/dev/loop0"
+            ],
+            "metadata_devices": [
+              "/dev/loop6",
+              "/dev/loop7",
+              "/dev/loop8"
+            ]
+          }
+        ]
+      }
+    },
+    "7650c0e8d27ffb4f44b8ac3c26f29a47": {
+      "cluster_id": "my-cluster",
+      "hostname": "ssc-vm-3353.colo.seagate.com",
+      "name": "srvnode-3",
+      "network": {
+        "data": {
+          "interface_type": "tcp",
+          "private_interfaces": [
+            "eth1",
+            "eno2"
+          ]
+        }
+      },
+      "s3_instances": "1",
+      "storage": {
+        "cvg": [
+          {
+            "data_devices": [
+              "/dev/loop0"
+            ],
+            "metadata_devices": [
+              "/dev/loop6",
+              "/dev/loop7",
+              "/dev/loop8"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+
+```
+### Now run following command for config phase, it will generate a CDF file with "config_cluster.cdf" name
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 [root@ssc-vm-1623:root]
@@ -217,11 +341,12 @@ Prerequisites:
 * Consul must be installed.
 * Motr must be installed.
 * S3server must be installed.
-* Data interfaces must be registered with lnet (part of Motr confguration).
+* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured.
-
-Following keys from the [hare.init.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
+* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Copy the template file [hare.init.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.3-node) in /root/. and populate 
+  following keys appropriately for nodes in a storage set.
+* Copy this populated hare.init.conf.tmpl.3-node file on all 3 nodes in the cluster in root directory.
 ```
 TMPL_CLUSTER_ID
 TMPL_STORAGESET_COUNT
@@ -244,7 +369,7 @@ TMPL_DATA_DEVICE_1
 TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
-### On first node of the cluster
+### Run init on the first node of the cluster
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup init --config 'json:///root/hare.init.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 Cluster is not running
@@ -304,11 +429,13 @@ Prerequisites:
 * Consul must be installed.
 * Motr must be installed.
 * S3server must be installed.
-* Data interfaces must be registered with lnet (part of Motr confguration).
+* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured.
+* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Copy the template file [hare.test.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.3-node) in /root/. and populate 
+  following keys appropriately for nodes in a storage set. 
+* Copy this populated hare.test.conf.tmpl.3-node file on all 3 nodes in the cluster in root directory.
 
-Following keys from the [hare.test.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.3-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
 TMPL_STORAGESET_COUNT
@@ -331,7 +458,7 @@ TMPL_DATA_DEVICE_1
 TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
-### On first node of the cluster
+### Run test on the first node of the cluster
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 Cluster is not running
@@ -380,7 +507,7 @@ Stopped hare-consul-agent at ssc-vm-1623.colo.seagate.com
 Shutting down RC Leader at ssc-vm-1623.colo.seagate.com...
 Cluster is not running
 ```
-### On subsequent node of the cluster
+### On subsequent node of the cluster there is no operation expected
 ```
 [root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /root/config_cluster.cdf
 [root@ssc-vm-1624 ~]#
