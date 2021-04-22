@@ -196,7 +196,7 @@ TMPL_METADATA_DEVICE
 }
 
 ```
-### Generate Cluster Description File (CDF) file as follows
+### Generate Cluster Description File (CDF) as follows
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
 [root@ssc-vm-1623:root]
