@@ -63,11 +63,12 @@ Prerequisites:
 * cortx-py-utils package must be installed.
 * Motr must be installed.
 * S3server must be installed.
-* Data interfaces must be registered with lnet (part of Motr confguration).
+* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured.
+* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Copy the template file [hare.config.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.1-node) in /root/. and populate 
+  following keys appropriately for nodes in a storage set.
 
-Following keys from the [hare.config.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
 ```
 TMPL_CLUSTER_ID
 TMPL_STORAGESET_COUNT
@@ -88,14 +89,72 @@ TMPL_DATA_DEVICE_1
 TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
+### Example file
 ```
-/opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.1-node' --file '/var/lib/hare/cluster.yaml'
+{
+  "cluster": {
+    "my-cluster": {
+      "site": {
+        "storage_set_count": "1"
+      },
+      "storage_set": [
+        {
+          "durability": {
+            "sns": {
+              "data": "1",
+              "parity": "0",
+              "spare": "0"
+            }
+          },
+          "name": "storage1",
+          "server_nodes": [
+            "7650c0e8d27ffb4f44b8ac3c26f29a45"
+          ]
+        }
+      ]
+    }
+  },
+  "server_node": {
+    "7650c0e8d27ffb4f44b8ac3c26f29a45": {
+      "cluster_id": "my-cluster",
+      "hostname": "ssc-vm-3353.colo.seagate.com",
+      "name": "srvnode-1",
+      "network": {
+        "data": {
+          "interface_type": "tcp",
+          "private_interfaces": [
+            "eth0",
+            "eno2"
+          ]
+        }
+      },
+      "s3_instances": "1",
+      "storage": {
+        "cvg": [
+          {
+            "data_devices": [
+              "/dev/loop0",
+              "/dev/loop1"
+            ],
+            "metadata_devices": [
+              "/dev/loop2"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+
 ```
 Generates hare and motr [cluster description file](https://github.com/Seagate/cortx-hare/blob/main/rfc/3/README.md#cluster-description-file-cdf) using [ConfStore](https://github.com/Seagate/cortx-utils/tree/main/py-utils/src/utils/conf_store).
 
 * `--config` is the URL for ConfStore file.
 * --file Where the Cluster Description File (CDF) must be written to as a result of this operation.
 
+```
+/opt/seagate/cortx/hare/bin/hare_setup config --config 'json:///root/hare.config.conf.tmpl.1-node' --file '/var/lib/hare/cluster.yaml'
+```
 ConfStore keys:
 ```
 cluster>CLUSTER_ID>site>storage_set_count
@@ -123,11 +182,11 @@ Prerequisites:
 * Consul must be installed.
 * Motr must be installed.
 * S3server must be installed.
-* Data interfaces must be registered with lnet (part of Motr confguration).
+* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured.
-
-Following keys from the [hare.init.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
+* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Copy the template file [hare.init.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.init.conf.tmpl.1-node) in /root/. and populate 
+  following keys appropriately for nodes in a storage set.
 ```
 TMPL_CLUSTER_ID
 TMPL_STORAGESET_COUNT
@@ -148,7 +207,7 @@ TMPL_DATA_DEVICE_1
 TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
-Conf-store keys used for validation,
+Conf-store keys used for validation
 ```
 server_node>{machine_id}>cluster_id
 server_node>{machine_id}>hostname
@@ -219,11 +278,11 @@ Prerequisites:
 * Consul must be installed.
 * Motr must be installed.
 * S3server must be installed.
-* Data interfaces must be registered with lnet (part of Motr confguration).
+* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured.
-
-Following keys from the [hare.test.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.1-node) must be appropriately populated for all the nodes in a storage set,
+* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Copy the template file [hare.test.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.1-node)in /root/. and populate 
+  following keys appropriately for nodes in a storage set.
 ```
 TMPL_CLUSTER_ID
 TMPL_STORAGESET_COUNT
@@ -244,7 +303,7 @@ TMPL_DATA_DEVICE_1
 TMPL_DATA_DEVICE_2
 TMPL_METADATA_DEVICE
 ```
-Conf-store keys used:
+Conf-store keys used
 ```
 server_node>{machine_id}>cluster_id
 server_node>{machine_id}>hostname
