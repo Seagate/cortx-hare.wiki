@@ -528,6 +528,7 @@ With bundle-id and destination directory arguments to `hare_setup support_bundle
 hare_SB12345.tar.gz
 ```
 Runs `hctl reportbug` command to generate hare support bundle.
+Note that `hare_setup support_bundle` command generates support bundle for the local node only. Thus, for multi-node, the command needs to be executed on every node individually.
 
 # References
 [Demo](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/Demo/Forms/AllItems.aspx?id=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FDemo%2FCORTXv2%2FPI%2D8%2FDemo%2DHare%5F3Node%5FProvisioning%2Emp4&parent=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FDemo%2FCORTXv2%2FPI%2D8)
