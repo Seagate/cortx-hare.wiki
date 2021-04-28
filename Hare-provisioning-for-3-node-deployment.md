@@ -513,6 +513,21 @@ Cluster is not running
 [root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
 [root@ssc-vm-1624 ~]#
 ```
+### Support Bundle
+
+Without bundle-id and destination directory path options, `hare_setup support_bundle` command generates Hare support bundle at `/tmp/hare`.
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup support_bundle
+[root@ssc-vm-1623:root] ls /tmp/hare
+hare_ssc-vm-1623.tar.gz
+```
+With bundle-id and destination directory arguments to `hare_setup support_bundle`.
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup support_bundle SB12345 /root
+[root@ssc-vm-1623:root] ls hare
+hare_SB12345.tar.gz
+```
+Runs `hctl reportbug` command to generate hare support bundle.
 
 # References
 [Demo](https://seagatetechnology.sharepoint.com/sites/gteamdrv1/tdrive1224/Demo/Forms/AllItems.aspx?id=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FDemo%2FCORTXv2%2FPI%2D8%2FDemo%2DHare%5F3Node%5FProvisioning%2Emp4&parent=%2Fsites%2Fgteamdrv1%2Ftdrive1224%2FDemo%2FCORTXv2%2FPI%2D8)
