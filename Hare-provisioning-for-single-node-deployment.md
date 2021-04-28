@@ -339,10 +339,17 @@ To be implemented
 To be implemented
 
 #### Support Bundle
+Without bundle-id and destination directory path options, `hare_setup support_bundle` command generates Hare support bundle at `/tmp/hare`.
 ```
-/opt/seagate/cortx/hare/bin/hare_setup support_bundle --config 'json:///tmp/exampleV2.json'
-Cluster is not running
-Created /tmp/hare/hare_ssc-vm-1623.tar.gz
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup support_bundle
+[root@ssc-vm-1623:root] ls /tmp/hare
+hare_ssc-vm-1623.tar.gz
+```
+With bundle-id and destination directory arguments to `hare_setup support_bundle`.
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup support_bundle SB12345 /root
+[root@ssc-vm-1623:root] ls hare
+hare_SB12345.tar.gz
 ```
 Runs `hctl reportbug` command to generate hare support bundle.
 
