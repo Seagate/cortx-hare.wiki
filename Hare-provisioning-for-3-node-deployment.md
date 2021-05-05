@@ -73,9 +73,10 @@ TMPL_PRIVATE_DATA_INTERFACE_2 (optional)
 TMPL_S3SERVER_INSTANCES_COUNT
 
 Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT.
-TMPL_DATA_DEVICE_1
-TMPL_DATA_DEVICE_2
-TMPL_METADATA_DEVICE
+      Also number of IO services in CDF will be equal to number of CVG in confstore
+TMPL_DATA_DEVICE_11(In the format TMPL_DATA_DEVICE_<IO service number><device number>)
+TMPL_DATA_DEVICE_12
+TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
 ```
 ### Example file
 ```
@@ -126,6 +127,16 @@ TMPL_METADATA_DEVICE
               "/dev/loop0"
             ],
             "metadata_devices": [
+              "/dev/loop1",
+              "/dev/loop2",
+              "/dev/loop3"
+            ]
+          },
+          {
+            "data_devices": [
+              "/dev/loop4"
+            ],
+            "metadata_devices": [
               "/dev/loop6",
               "/dev/loop7",
               "/dev/loop8"
@@ -155,6 +166,16 @@ TMPL_METADATA_DEVICE
               "/dev/loop0"
             ],
             "metadata_devices": [
+              "/dev/loop1",
+              "/dev/loop2",
+              "/dev/loop3"
+            ]
+          },
+          {
+            "data_devices": [
+              "/dev/loop4"
+            ],
+            "metadata_devices": [
               "/dev/loop6",
               "/dev/loop7",
               "/dev/loop8"
@@ -182,6 +203,16 @@ TMPL_METADATA_DEVICE
           {
             "data_devices": [
               "/dev/loop0"
+            ],
+            "metadata_devices": [
+              "/dev/loop1",
+              "/dev/loop2",
+              "/dev/loop3"
+            ]
+          },
+          {
+            "data_devices": [
+              "/dev/loop4"
             ],
             "metadata_devices": [
               "/dev/loop6",
@@ -366,9 +397,10 @@ TMPL_PRIVATE_DATA_INTERFACE_2 (optional)
 TMPL_S3SERVER_INSTANCES_COUNT
 
 Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT.
-TMPL_DATA_DEVICE_1
-TMPL_DATA_DEVICE_2
-TMPL_METADATA_DEVICE
+      Also number of IO services in CDF will be equal to number of CVG in confstore
+TMPL_DATA_DEVICE_11(In the format TMPL_DATA_DEVICE_<IO service number><device number>)
+TMPL_DATA_DEVICE_12
+TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
 ```
 ### Run init on the first node of the cluster
 ```
@@ -455,9 +487,10 @@ TMPL_PRIVATE_DATA_INTERFACE_2 (optional)
 TMPL_S3SERVER_INSTANCES_COUNT
 
 Note: Total number of data devices in a storage set must be >= TMPL_DATA_UNITS_COUNT + TMPL_PARITY_UNITS_COUNT + TMPL_SPARE_UNITS_COUNT.
-TMPL_DATA_DEVICE_1
-TMPL_DATA_DEVICE_2
-TMPL_METADATA_DEVICE
+      Also number of IO services in CDF will be equal to number of CVG in confstore
+TMPL_DATA_DEVICE_11(In the format TMPL_DATA_DEVICE_<IO service number><device number>)
+TMPL_DATA_DEVICE_12
+TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
 ```
 ### Run test on the first node of the cluster
 ```
