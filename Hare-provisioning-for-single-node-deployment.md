@@ -12,13 +12,13 @@ Note: In case of Mini-Provisioning, consul will not be started/stopped by Hare s
 ```
 [root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup --help
 usage: hare_setup [-h]
-                  {post_install,config,init,test,support_bundle,reset,cleanup,prepare}
+                  {post_install,config,init,test,support_bundle,reset,cleanup,prepare,upgrade}
                   ...
 
 Configure hare settings
 
 positional arguments:
-  {post_install,config,init,test,support_bundle,reset,cleanup,prepare}
+  {post_install,config,init,test,support_bundle,reset,cleanup,prepare,upgrade}
     post_install        Perform post installation checks
     config              Configure Hare
     init                Perform component initialization
@@ -27,6 +27,7 @@ positional arguments:
     reset               Reset/cleanup step
     cleanup             Reset/cleanup step
     prepare             Prepare step
+    upgrade             Upgrade step
 
 optional arguments:
   -h, --help            show this help message and exit
