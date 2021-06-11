@@ -44,6 +44,12 @@ Respective conf-store templates can be populated with the appropriate values and
 [root@ssc-vm-1623:root]
 ```
 
+## Upgrade
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup upgrade --config 'json:///root/hare.rpm'
+[root@ssc-vm-1623:root]
+```
+
 ## Config
 Prerequisites:
 * cortx-py-utils package must be installed.
