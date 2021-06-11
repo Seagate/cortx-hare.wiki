@@ -58,6 +58,11 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 /opt/seagate/cortx/hare/bin/hare_setup prepare --config 'json:///root/hare.prepare.conf.tmpl.1-node'
 ```
 
+#### Upgrade
+```
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup upgrade --config 'json:///root/hare.rpm'
+```
+
 #### Config
 Prerequisites:
 * cortx-py-utils package must be installed.
