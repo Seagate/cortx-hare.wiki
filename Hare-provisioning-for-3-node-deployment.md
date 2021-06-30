@@ -464,13 +464,7 @@ Cluster is not running
 ```
 ## Test
 Prerequisites:
-* cortx-py-utils package must be installed.
-* Consul must be installed.
-* Motr must be installed.
-* S3server must be installed.
-* Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
-* lnet kernel module inserted and lnet service must be running.
-* Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
+* Cluster must be running for executing tests since 'test' will be used in IVT after cluster deployment is completed. Check output of 'hctl status' to confirm that cluster is running.
 * Copy the template file [hare.test.conf.tmpl.3-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.test.conf.tmpl.3-node) in /root/. and populate 
   following keys appropriately for nodes in a storage set. 
 * Copy this populated hare.test.conf.tmpl.3-node file on all 3 nodes in the cluster in root directory.
@@ -498,60 +492,13 @@ TMPL_DATA_DEVICE_11(In the format TMPL_DATA_DEVICE_<IO service number><device nu
 TMPL_DATA_DEVICE_12
 TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
 ```
-### Run test on the first node of the cluster
+### Run test using following command
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
-Cluster is not running
-2021-04-01 15:34:15: Generating cluster configuration... OK
-2021-04-01 15:34:17: Starting Consul server on this node............................. OK
-2021-04-01 15:34:45: Importing configuration into the KV store... OK
-2021-04-01 15:34:46: Starting Consul on other nodes.... OK
-2021-04-01 15:34:47: Updating Consul configuraton from the KV store... OK
-2021-04-01 15:34:49: Waiting for the RC Leader to get elected... OK
-2021-04-01 15:34:49: Starting Motr (phase1, mkfs)... OK
-2021-04-01 15:35:01: Starting Motr (phase1, m0d)... OK
-2021-04-01 15:35:13: Starting Motr (phase2, mkfs)... OK
-2021-04-01 15:35:20: Starting Motr (phase2, m0d)... OK
-2021-04-01 15:35:35: Starting S3 servers (phase3)... OK
-2021-04-01 15:35:36: Checking health of services... OK
-Stopping s3server@0x7200000000000001:0x25 at ssc-vm-1623.colo.seagate.com...
-Stopping s3server@0x7200000000000001:0x53 at ssc-vm-1624.colo.seagate.com...
-Stopping s3server@0x7200000000000001:0x81 at ssc-vm-1625.colo.seagate.com...
-Stopped s3server@0x7200000000000001:0x25 at ssc-vm-1623.colo.seagate.com
-Stopped s3server@0x7200000000000001:0x53 at ssc-vm-1624.colo.seagate.com
-Stopped s3server@0x7200000000000001:0x81 at ssc-vm-1625.colo.seagate.com
-Stopping m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com...
-Stopping m0d@0x7200000000000001:0x3a (ios) at ssc-vm-1624.colo.seagate.com...
-Stopping m0d@0x7200000000000001:0x68 (ios) at ssc-vm-1625.colo.seagate.com...
-Stopped m0d@0x7200000000000001:0xc (ios) at ssc-vm-1623.colo.seagate.com
-Stopped m0d@0x7200000000000001:0x3a (ios) at ssc-vm-1624.colo.seagate.com
-Stopped m0d@0x7200000000000001:0x68 (ios) at ssc-vm-1625.colo.seagate.com
-Stopping m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com...
-Stopping m0d@0x7200000000000001:0x37 (confd) at ssc-vm-1624.colo.seagate.com...
-Stopping m0d@0x7200000000000001:0x65 (confd) at ssc-vm-1625.colo.seagate.com...
-Stopped m0d@0x7200000000000001:0x37 (confd) at ssc-vm-1624.colo.seagate.com
-Stopped m0d@0x7200000000000001:0x65 (confd) at ssc-vm-1625.colo.seagate.com
-Stopped m0d@0x7200000000000001:0x9 (confd) at ssc-vm-1623.colo.seagate.com
-Stopping hare-hax at ssc-vm-1623.colo.seagate.com...
-Stopping hare-hax at ssc-vm-1624.colo.seagate.com...
-Stopping hare-hax at ssc-vm-1625.colo.seagate.com...
-Stopped hare-hax at ssc-vm-1625.colo.seagate.com
-Stopped hare-hax at ssc-vm-1623.colo.seagate.com
-Stopped hare-hax at ssc-vm-1624.colo.seagate.com
-Stopping hare-consul-agent at ssc-vm-1624.colo.seagate.com...
-Stopping hare-consul-agent at ssc-vm-1625.colo.seagate.com...
-Stopped hare-consul-agent at ssc-vm-1624.colo.seagate.com
-Stopped hare-consul-agent at ssc-vm-1625.colo.seagate.com
-Stopping hare-consul-agent at ssc-vm-1623.colo.seagate.com...
-Stopped hare-consul-agent at ssc-vm-1623.colo.seagate.com
-Shutting down RC Leader at ssc-vm-1623.colo.seagate.com...
-Cluster is not running
+[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml --plan sanity
+2021-06-30 11:08:48,359 [INFO] Running test plan: sanity
+2021-06-30 11:08:49,111 [INFO] Tests executed successfully
 ```
-### On subsequent node of the cluster there is no operation expected
-```
-[root@ssc-vm-1624 ~]# /opt/seagate/cortx/hare/bin/hare_setup test --config 'json:///root/hare.test.conf.tmpl.3-node.sample' --file /var/lib/hare/cluster.yaml
-[root@ssc-vm-1624 ~]#
-```
+
 ### Support Bundle
 
 Without bundle-id and destination directory path options, `hare_setup support_bundle` command generates Hare support bundle at `/tmp/hare`.
