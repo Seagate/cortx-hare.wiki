@@ -82,10 +82,11 @@ TMPL_DATA_UNITS_COUNT (4)
 TMPL_PARITY_UNITS_COUNT (2)
 TMPL_SPARE_UNITS_COUNT (2)
 TMPL_STORAGESET_NAME
-TMPL_MACHINE_ID (/etc/machine-id)
+TMPL_MACHINE_ID (cat /etc/machine-id)
 TMPL_HOSTNAME
 TMPL_SERVER_NODE_NAME
 TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_PRIVATE_FQDN
 TMPL_PRIVATE_DATA_INTERFACE_1 (eth0)
 TMPL_PRIVATE_DATA_INTERFACE_2 (optional)
 TMPL_S3SERVER_INSTANCES_COUNT
@@ -128,6 +129,7 @@ TMPL_METADATA_DEVICE
       "network": {
         "data": {
           "interface_type": "tcp",
+          "private_fqdn": "srvnode-1.data.private",
           "private_interfaces": [
             "eth0",
             "eno2"
@@ -174,6 +176,7 @@ server_node>MACH_ID>storage>cvg[0]>data_devices
 server_node>MACH_ID>storage>cvg[0]>metadata_devices
 server_node>MACH_ID>hostname
 server_node>MACH_ID>network>data>interface_type
+server_node>MACH_ID>network>data>private_fdqn
 server_node>MACH_ID>network>data>private_interfaces
 server_node>MACH_ID>s3_instances
 ```
