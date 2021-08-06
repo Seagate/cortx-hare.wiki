@@ -57,6 +57,9 @@ Prerequisites:
 * S3server must be installed.
 * Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
+* Add/Set srvnode-1.data.private as Private IP of VM-1 in /etc/hosts file of VM-1
+* Add/Set srvnode-2.data.private as Private IP of VM-2 in /etc/hosts file of VM-2
+* Add/Set srvnode-3.data.private as Private IP of VM-3 in /etc/hosts file of VM-3
 * Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
 * Copy the template file [hare.config.conf.tmpl.3-node](https://github.com/Seagate/cortxhare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node) in /root/. and populate 
   following keys appropriately for nodes in a storage set.
@@ -74,6 +77,9 @@ TMPL_MACHINE_ID_3 (/etc/machine-id)
 TMPL_HOSTNAME
 TMPL_SERVER_NODE_NAME
 TMPL_DATA_INTERFACE_TYPE (tcp)
+TMPL_DATA_PRIVATE_FQDN_1 (srvnode-1.data.private)
+TMPL_DATA_PRIVATE_FQDN_2 (srvnode-2.data.private)
+TMPL_DATA_PRIVATE_FQDN_3 (srvnode-3.data.private)
 TMPL_PRIVATE_DATA_INTERFACE_1 (eth0)
 TMPL_PRIVATE_DATA_INTERFACE_2 (optional)
 TMPL_S3SERVER_INSTANCES_COUNT
@@ -119,6 +125,7 @@ TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
       "network": {
         "data": {
           "interface_type": "tcp",
+          "private_fqdn": "srvnode-1.data.private",
           "private_interfaces": [
             "eth1",
             "eno2"
@@ -158,6 +165,7 @@ TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
       "network": {
         "data": {
           "interface_type": "tcp",
+          "private_fqdn": "srvnode-2.data.private",
           "private_interfaces": [
             "eth1",
             "eno2"
@@ -197,6 +205,7 @@ TMPL_METADATA_DEVICE_1(In the format TMPL_METADATA_DEVICE_<IO service number>)
       "network": {
         "data": {
           "interface_type": "tcp",
+          "private_fqdn": "srvnode-3.data.private",
           "private_interfaces": [
             "eth1",
             "eno2"
@@ -320,7 +329,7 @@ nodes:
       meta_data: /dev/vg_srvnode-1_md2/lv_raw_md2
     runs_confd: null
   data_iface: eth0
-  hostname: ssc-vm-1623.colo.seagate.com
+  hostname: srvnode-1.data.private
   m0_clients:
     other: 3
     s3: 1
@@ -343,7 +352,7 @@ nodes:
       meta_data: /dev/vg_srvnode-2_md2/lv_raw_md2
     runs_confd: null
   data_iface: eth0
-  hostname: ssc-vm-1624.colo.seagate.com
+  hostname: srvnode-2.data.private
   m0_clients:
     other: 3
     s3: 1
@@ -366,7 +375,7 @@ nodes:
       meta_data: /dev/vg_srvnode-3_md2/lv_raw_md2
     runs_confd: null
   data_iface: eth0
-  hostname: ssc-vm-1625.colo.seagate.com
+  hostname: srvnode-3.data.private
   m0_clients:
     other: 3
     s3: 1
