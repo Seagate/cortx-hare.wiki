@@ -71,6 +71,7 @@ Prerequisites:
 * S3server must be installed.
 * Data interfaces must be registered with lnet. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#data_iface)
 * lnet kernel module inserted and lnet service must be running.
+* Add/set 'srvnode-1.data.private' to entry containing 'private IP' in /etc/hosts file
 * Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
 * Copy the template file [hare.config.conf.tmpl.1-node](https://github.com/Seagate/cortx-hare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.1-node) in /root/. and populate 
   following keys appropriately for nodes in a storage set.
