@@ -60,8 +60,13 @@ Prerequisites:
 * Add/Set srvnode-1.data.private as Private IP of VM-1 in /etc/hosts file of VM-1
 * Add/Set srvnode-2.data.private as Private IP of VM-2 in /etc/hosts file of VM-2
 * Add/Set srvnode-3.data.private as Private IP of VM-3 in /etc/hosts file of VM-3
+```
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+192.168.57.236 srvnode-1.data.private
+```
 * Motr data and metadata volumes must be configured. Refer [this](https://github.com/Seagate/cortx-hare/blob/main/README.md#io_disks)
-* Follow the [mini-provisioning](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#modify-templates-with-the-below-changes) **post-install, prepare and config** steps of cortx-motr. This generates the shared motr-hare confstore file at path `/opt/seagate/cortx/motr/conf/motr_hare_keys.json`. Follow this on all 3 nodes.
+* Follow the [mini-provisioning](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-singlenode-VM#modify-templates-with-the-below-changes) **post-install, prepare and config** steps of cortx-motr. This generates the shared motr-hare confstore file at path `/opt/seagate/cortx/motr/conf/motr_hare_keys.json`. Follow this on all the 3 nodes.
 * Copy the template file [hare.config.conf.tmpl.3-node](https://github.com/Seagate/cortxhare/blob/main/provisioning/miniprov/hare_mp/templates/hare.config.conf.tmpl.3-node) in /root/. and populate 
   following keys appropriately for nodes in a storage set.
 * Copy this populated hare.config.conf.tmpl.3-node file on all 3 nodes in the cluster in root directory.
@@ -259,53 +264,53 @@ pools:
   parity_units: 2
   disk_refs:
   - path: /dev/sdb
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdc
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdd
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sde
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdf
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdg
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdh
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdi
-    node: ssc-vm-1623.colo.seagate.com
+    node: srvnode-1.data.private
   - path: /dev/sdb
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdc
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdd
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sde
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdf
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdg
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdh
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdi
-    node: ssc-vm-1624.colo.seagate.com
+    node: srvnode-2.data.private
   - path: /dev/sdb
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sdc
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sdd
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sde
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sdf
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sdg
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sdh
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   - path: /dev/sdi
-    node: ssc-vm-1625.colo.seagate.com
+    node: srvnode-3.data.private
   type: sns
 profiles:
 - pools:
