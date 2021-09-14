@@ -9,25 +9,30 @@ Note: In case of Mini-Provisioning, consul will not be started/stopped by Hare s
 
 
 ### Setup utility
+```sh
+/opt/seagate/cortx/hare/bin/hare_setup --help
 ```
-[root@ssc-vm-1623:root] /opt/seagate/cortx/hare/bin/hare_setup --help
+```
+# /opt/seagate/cortx/hare/bin/hare_setup --help
 usage: hare_setup [-h]
-                  {post_install,config,init,test,support_bundle,reset,cleanup,prepare,upgrade}
+                  {post_install,config,init,test,support_bundle,reset,cleanup,prepare,pre-upgrade,post-upgrade}
                   ...
 
 Configure hare settings
 
 positional arguments:
-  {post_install,config,init,test,support_bundle,reset,cleanup,prepare,upgrade}
-    post_install        Perform post installation checks
-    config              Configure Hare
-    init                Perform component initialization
-    test                Testing cluster status
-    support_bundle      Generating support bundle
-    reset               Reset/cleanup step
-    cleanup             Reset/cleanup step
-    prepare             Prepare step
-    upgrade             Upgrade step
+  {post_install,config,init,test,support_bundle,reset,cleanup,prepare,pre-upgrade,post-upgrade}
+    post_install        Validates installation
+    config              Configures Hare
+    init                Initializes Hare
+    test                Tests Hare component
+    support_bundle      Generates support bundle
+    reset               Resets temporary Hare data and configuration
+    cleanup             Resets Hare configuration, logs & formats Motr
+                        metadata
+    prepare             Validates configuration pre-requisites
+    pre-upgrade         Performs the Hare rpm pre-upgrade tasks
+    post-upgrade        Performs the Hare rpm post-upgrade tasks
 
 optional arguments:
   -h, --help            show this help message and exit
