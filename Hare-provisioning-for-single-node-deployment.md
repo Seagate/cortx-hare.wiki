@@ -54,7 +54,7 @@ A typical sequence of execution is as mentioned in hare [setup.yaml](https://git
 ```
 /opt/seagate/cortx/hare/bin/hare_setup post_install --config 'json:///root/hare.post_install.conf.tmpl.1-node'
 ```
-* Validates if mandatory [pre requisites](https://github.com/Seagate/cortx-hare/wiki/%5BWIP%5DHare-provisioning#pre-requisites) are met.
+* Validates if mandatory [pre requisites](https://github.com/Seagate/cortx-hare/wiki/Hare-provisioning-for-single-node-deployment#pre-requisites) are met.
 * Reports any unavailable features for a given setup. This requires [cortx-prvsnr](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/Cortx-ProvisionerQuickstartGuide.md#15-virtual-machines) to be installed as this sub command uses provisioner cli to fetch the setup (virtual or physical) information.
 * Installs Hare logrotate configuration files.
 * `--config` parameter is effectively ignored but left because of an explicit requirement of Mini Provisioner.
