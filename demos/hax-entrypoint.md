@@ -14,7 +14,7 @@ Hare is backed by [Consul](https://www.consul.io/).
 
 ![hax](http://gitlab.mero.colo.seagate.com/mero/hare/raw/master/rfc/5/hax.png)
 
-See [5/HAX RFC](http://gitlab.mero.colo.seagate.com/mero/hare/tree/master/rfc/5#ha-exchange-hax) for more details.
+See [5/HAX RFC](https://github.com/Seagate/cortx-hare/blob/main/rfc/5/README.md) for more details.
 
 :film\_projector: [Watch the demo](https://drive.google.com/file/d/1-h6DOuLSKghJsDdU_OvFJ6WhrKOZoXNa/view).
 
